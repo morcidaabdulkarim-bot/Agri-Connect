@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Agri-Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:    #1a3c2e;
+      --green-mid:     #2d6a4f;
+      --green-bright:  #52b788;
+      --green-light:   #d8f3dc;
+      --green-pale:    #f0faf4;
+      --amber:         #f4a261;
+      --amber-dark:    #e76f51;
+      --amber-light:   #fff3e8;
+      --sky:           #48cae4;
+      --sky-light:     #e8f8fc;
+      --purple:        #9b72cf;
+      --purple-light:  #f3eeff;
+      --cream:         #fdf8f0;
+      --white:         #ffffff;
+      --gray-50:       #fafaf8;
+      --gray-100:      #f3f2ee;
+      --gray-200:      #e8e5de;
+      --gray-400:      #b8b3a8;
+      --gray-500:      #8a8578;
+      --gray-700:      #4a4740;
+      --text:          #1e1c18;
+      --sidebar-w:     260px;
+      --topbar-h:      72px;
+      --radius:        16px;
+      --radius-sm:     10px;
+      --radius-xs:     7px;
+      --shadow-sm:     0 1px 4px rgba(26,60,46,0.08);
+      --shadow-md:     0 4px 20px rgba(26,60,46,0.10);
+      --shadow-lg:     0 12px 40px rgba(26,60,46,0.14);
+      --transition:    0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-100);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ═══════════════════════════════
+       SIDEBAR
+    ═══════════════════════════════ */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--green-deep);
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform var(--transition);
+      overflow: hidden;
+    }
+
+    /* Sidebar ambient glow */
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(82,183,136,0.12) 0%, transparent 70%);
+      bottom: 60px; left: -80px;
+      pointer-events: none;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 28px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green-bright), var(--amber));
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      font-size: 0.62rem;
+      background: rgba(82,183,136,0.2);
+      color: var(--green-bright);
+      padding: 2px 7px;
+      border-radius: 99px;
+      border: 1px solid rgba(82,183,136,0.3);
+      margin-left: 4px;
+    }
+
+    /* Nav */
+    .sidebar-nav {
+      flex: 1;
+      padding: 20px 14px;
+      overflow-y: auto;
+    }
+
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.28);
+      padding: 14px 10px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      color: rgba(255,255,255,0.62);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+      transition: all var(--transition);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.92);
+    }
+
+    .nav-item.active {
+      background: rgba(82,183,136,0.18);
+      color: var(--green-bright);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 3px;
+      background: var(--green-bright);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--amber);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Sidebar footer */
+    .sidebar-footer {
+      padding: 16px 14px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .user-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .user-card:hover { background: rgba(255,255,255,0.06); }
+
+    .user-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .user-info { flex: 1; min-width: 0; }
+    .user-name {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--white);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .user-role {
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.4);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .logout-btn {
+      background: none; border: none;
+      color: rgba(255,255,255,0.35);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+      transition: color var(--transition);
+      flex-shrink: 0;
+    }
+    .logout-btn:hover { color: var(--amber); }
+
+    /* ═══════════════════════════════
+       MAIN CONTENT
+    ═══════════════════════════════ */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+
+    .hamburger {
+      display: none;
+      background: none; border: none;
+      font-size: 1.3rem; cursor: pointer;
+      color: var(--gray-700); padding: 6px;
+    }
+
+    .page-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--gray-500);
+    }
+
+    .breadcrumb-sep { color: var(--gray-400); }
+    .breadcrumb-current { color: var(--text); font-weight: 600; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-date {
+      font-size: 0.83rem;
+      color: var(--gray-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notif-btn {
+      position: relative;
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background var(--transition);
+    }
+    .notif-btn:hover { background: var(--green-light); }
+
+    .notif-dot {
+      position: absolute;
+      top: 8px; right: 8px;
+      width: 8px; height: 8px;
+      background: var(--amber-dark);
+      border-radius: 50%;
+      border: 2px solid var(--white);
+    }
+
+    .topbar-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; color: var(--white);
+      cursor: pointer;
+      border: 2px solid var(--green-light);
+      transition: border-color var(--transition);
+    }
+    .topbar-avatar:hover { border-color: var(--green-bright); }
+
+    /* ═══════════════════════════════
+       PAGE BODY
+    ═══════════════════════════════ */
+    .page-body {
+      padding: 32px;
+      flex: 1;
+    }
+
+    /* Welcome Banner */
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .welcome-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(82,183,136,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 80%, rgba(244,162,97,0.12) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Decorative leaf circles */
+    .banner-deco {
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.07);
+      pointer-events: none;
+    }
+    .banner-deco-2 {
+      position: absolute;
+      right: 40px; top: -80px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+
+    .banner-content { position: relative; z-index: 2; }
+
+    .banner-greeting {
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+    }
+
+    .banner-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .banner-title span { color: var(--green-bright); }
+
+    .banner-sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .banner-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+      border: none;
+    }
+
+    .btn-banner-primary {
+      background: var(--white);
+      color: var(--green-deep);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn-banner-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+    .btn-banner-ghost {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-banner-ghost:hover { background: rgba(255,255,255,0.18); }
+
+    /* ── Stats Row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: all var(--transition);
+      animation: fadeUp 0.5s ease both;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.10s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.20s; }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .stat-icon-wrap {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .stat-icon-green  { background: var(--green-light);  }
+    .stat-icon-amber  { background: var(--amber-light);  }
+    .stat-icon-sky    { background: var(--sky-light);    }
+    .stat-icon-purple { background: var(--purple-light); }
+
+    .stat-info { flex: 1; }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-label-text {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+    .stat-change {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .stat-change.up   { background: var(--green-light); color: var(--green-mid); }
+    .stat-change.info { background: var(--sky-light);   color: #0077a8;          }
+
+    /* ── Main Grid ── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 22px;
+    }
+
+    /* ── Section card ── */
+    .section-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      animation: fadeUp 0.55s ease both;
+      animation-delay: 0.25s;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 0;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .card-action {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-mid);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .card-action:hover { color: var(--green-bright); }
+
+    .card-body { padding: 18px 24px 22px; }
+
+    /* ── Weather Snapshot ── */
+    .weather-card {
+      background: linear-gradient(145deg, #0b3d2e 0%, #1a5c42 100%);
+      border-radius: var(--radius);
+      padding: 26px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      animation: fadeUp 0.5s ease 0.3s both;
+    }
+
+    .weather-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(72,202,228,0.18) 0%, transparent 55%);
+    }
+
+    .weather-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative; z-index: 2;
+    }
+
+    .weather-loc {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .weather-temp {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .weather-temp sup { font-size: 1.4rem; vertical-align: super; }
+
+    .weather-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    .weather-icon-big { font-size: 3.5rem; }
+
+    .weather-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      position: relative; z-index: 2;
+    }
+
+    .weather-detail-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius-xs);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-label {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .detail-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* 7-day strip */
+    .forecast-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+    }
+    .forecast-strip::-webkit-scrollbar { display: none; }
+
+    .forecast-day {
+      flex-shrink: 0;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xs);
+      padding: 10px 14px;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: default;
+    }
+    .forecast-day:hover { background: var(--green-light); border-color: var(--green-bright); }
+    .forecast-day.today { background: var(--green-light); border-color: var(--green-bright); }
+    .forecast-day-name { font-size: 0.72rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; margin-bottom: 6px; }
+    .forecast-day.today .forecast-day-name { color: var(--green-mid); }
+    .forecast-day-icon { font-size: 1.4rem; margin-bottom: 6px; }
+    .forecast-day-temp { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .forecast-day-low  { font-size: 0.73rem; color: var(--gray-500); }
+
+    /* ── Activity Feed ── */
+    .activity-list { display: flex; flex-direction: column; gap: 1px; }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gray-100);
+      animation: fadeIn 0.4s ease both;
+    }
+    .activity-item:last-child { border-bottom: none; }
+
+    .activity-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .dot-green  { background: var(--green-light); }
+    .dot-amber  { background: var(--amber-light); }
+    .dot-sky    { background: var(--sky-light); }
+    .dot-purple { background: var(--purple-light); }
+
+    .activity-content { flex: 1; }
+    .activity-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .activity-desc {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      line-height: 1.5;
+    }
+    .activity-time {
+      font-size: 0.73rem;
+      color: var(--gray-400);
+      white-space: nowrap;
+      margin-top: 3px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray-400);
+    }
+    .empty-icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .empty-text { font-size: 0.88rem; line-height: 1.6; }
+
+    /* ── Quick Actions ── */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .qa-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: all var(--transition);
+      text-align: left;
+    }
+
+    .qa-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .qa-text { font-size: 0.84rem; font-weight: 600; color: var(--text); }
+    .qa-sub  { font-size: 0.74rem; color: var(--gray-500); margin-top: 1px; }
+
+    .qa-green  { background: var(--green-pale);   border: 1px solid var(--green-light); }
+    .qa-green  .qa-icon { background: var(--green-light); }
+    .qa-green:hover  { background: var(--green-light); border-color: var(--green-bright); transform: translateY(-1px); }
+
+    .qa-amber  { background: var(--amber-light);  border: 1px solid #fde8d0; }
+    .qa-amber  .qa-icon { background: #fdd5b0; }
+    .qa-amber:hover  { background: #fde8d0; transform: translateY(-1px); }
+
+    .qa-sky    { background: var(--sky-light);    border: 1px solid #c8effa; }
+    .qa-sky    .qa-icon { background: #c8effa; }
+    .qa-sky:hover    { background: #c8effa; transform: translateY(-1px); }
+
+    .qa-purple { background: var(--purple-light); border: 1px solid #e4d4f7; }
+    .qa-purple .qa-icon { background: #e4d4f7; }
+    .qa-purple:hover { background: #e4d4f7; transform: translateY(-1px); }
+
+    /* ── Tip of Day ── */
+    .tip-card {
+      background: linear-gradient(135deg, var(--amber-light) 0%, #fff7ed 100%);
+      border: 1px solid #fdd9b5;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-top: 18px;
+      animation: fadeUp 0.5s ease 0.4s both;
+    }
+
+    .tip-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tip-badge {
+      background: var(--amber);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .tip-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gray-700);
+    }
+    .tip-text {
+      font-size: 0.85rem;
+      color: var(--gray-700);
+      line-height: 1.65;
+    }
+
+    /* ── Pest Alert ── */
+    .pest-alert {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pest-alert-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .pest-alert-title { font-size: 0.85rem; font-weight: 700; color: #b91c1c; margin-bottom: 3px; }
+    .pest-alert-text  { font-size: 0.78rem; color: #dc2626; line-height: 1.5; }
+
+    /* ── Progress ── */
+    .progress-bar-wrap {
+      background: var(--gray-100);
+      border-radius: 99px;
+      height: 6px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--green-mid), var(--green-bright));
+      transition: width 1s ease;
+    }
+
+    /* Stagger module items */
+    .module-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .module-item:last-child { border-bottom: none; }
+    .module-thumb {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .module-info { flex: 1; }
+    .module-name { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .module-meta { font-size: 0.75rem; color: var(--gray-500); }
+    .module-status {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .status-done { background: var(--green-light); color: var(--green-mid); }
+    .status-new  { background: var(--amber-light); color: #b45309; }
+
+    /* Animations */
+    @keyframes fadeUp  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn  { from { opacity: 0; }                               to { opacity: 1; } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1200px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar { transform: translateX(-260px); width: 260px; }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .hamburger { display: flex; }
+      .page-body { padding: 20px 16px; }
+      .topbar { padding: 0 16px; }
+      .sidebar-overlay {
+        display: none;
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,0.45);
+        z-index: 99;
+      }
+      .sidebar-overlay.show { display: block; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .banner-title { font-size: 1.5rem; }
+      .welcome-banner { padding: 22px 20px; }
+      .quick-actions { grid-template-columns: 1fr; }
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🌱</div>
+    <div>
+      <div class="brand-text">Agri-Connect <span class="brand-badge">Beta</span></div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+
+    <a class="nav-item active" href="dashboard.html">
+      <span class="nav-icon">🏠</span> Dashboard
+    </a>
+    <a class="nav-item" href="marketplace.html">
+      <span class="nav-icon">🛒</span> Marketplace
+      <span class="nav-badge" id="listingsBadge">0</span>
+    </a>
+    <a class="nav-item" href="weather.html">
+      <span class="nav-icon">🌤️</span> Weather
+    </a>
+
+    <div class="nav-section-label">Tools</div>
+
+    <a class="nav-item" href="pest.html">
+      <span class="nav-icon">🐛</span> Pest & Disease
+    </a>
+    <a class="nav-item" href="learning.html">
+      <span class="nav-icon">📚</span> Learning Hub
+    </a>
+
+    <div class="nav-section-label">Account</div>
+
+    <a class="nav-item" href="profile.html">
+      <span class="nav-icon">👤</span> My Profile
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="window.location.href='profile.html'">
+      <div class="user-avatar" id="sidebarAvatar">AC</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole">Farmer</div>
+      </div>
+      <button class="logout-btn" onclick="event.stopPropagation(); handleLogout()" title="Logout">⏻</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="page-breadcrumb">
+        <span>Agri-Connect</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date">📅 <span id="currentDate"></span></div>
+      <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+      <div class="topbar-avatar" id="topbarAvatar" onclick="window.location.href='profile.html'">AC</div>
+    </div>
+  </header>
+
+  <!-- PAGE BODY -->
+  <div class="page-body">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="banner-deco"></div>
+      <div class="banner-deco-2"></div>
+      <div class="banner-content">
+        <div class="banner-greeting">🌾 Good <span id="timeOfDay">morning</span></div>
+        <h1 class="banner-title">Welcome back, <span id="bannerName">Farmer</span>!</h1>
+        <p class="banner-sub">Here's what's happening on your farm dashboard today. Check the latest market prices, weather updates, and pest advisories.</p>
+        <div class="banner-actions">
+          <a href="marketplace.html" class="btn-banner btn-banner-primary">🛒 Post a Product</a>
+          <a href="pest.html" class="btn-banner btn-banner-ghost">🐛 Report a Pest</a>
+          <a href="weather.html" class="btn-banner btn-banner-ghost">🌤️ Full Forecast</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-green">🛒</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statListings">0</div>
+          <div class="stat-label-text">Active Listings</div>
+          <div class="stat-change up">My marketplace posts</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-amber">🐛</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statPests">0</div>
+          <div class="stat-label-text">Pest Reports</div>
+          <div class="stat-change up">Community reports</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-sky">📚</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statModules">0</div>
+          <div class="stat-label-text">Modules Done</div>
+          <div class="stat-change info">Learning progress</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-purple">🌾</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statFarmers">1</div>
+          <div class="stat-label-text">Your Farm</div>
+          <div class="stat-change up" id="statFarmType">Active</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- Activity Feed -->
+        <div class="section-card" style="margin-bottom: 22px;">
+          <div class="card-header">
+            <h2 class="card-title">📋 Recent Activity</h2>
+            <a class="card-action" href="marketplace.html">View all →</a>
+          </div>
+          <div class="card-body">
+            <div class="activity-list" id="activityFeed">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest Listings Preview -->
+        <div class="section-card">
+          <div class="card-header">
+            <h2 class="card-title">🛒 Latest Market Listings</h2>
+            <a class="card-action" href="marketplace.html">Browse →</a>
+          </div>
+          <div class="card-body" id="latestListings">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <!-- Weather -->
+        <div class="weather-card">
+          <div class="weather-top">
+            <div>
+              <div class="weather-loc">📍 <span id="weatherLoc">Your Region</span></div>
+              <div class="weather-temp" id="weatherTemp">29<sup>°C</sup></div>
+              <div class="weather-desc" id="weatherDesc">Partly Cloudy</div>
+            </div>
+            <div class="weather-icon-big" id="weatherIcon">⛅</div>
+          </div>
+          <div class="weather-details">
+            <div class="weather-detail-item">
+              <span class="detail-label">Humidity</span>
+              <span class="detail-val" id="weatherHumidity">78%</span>
+            </div>
+            <div class="weather-detail-item">
+              <span class="detail-label">Wind</span>
+              <span class="detail-val" id="weatherWind">14 km/h</span>
+            </div>
+            <div class="weather-detail-item">
+              <span class="detail-label">Rain</span>
+              <span class="detail-val" id="weatherRain">40%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-day forecast strip -->
+        <div class="section-card" style="margin-bottom: 18px;">
+          <div class="card-header" style="padding-bottom:14px;">
+            <h2 class="card-title">7-Day Forecast</h2>
+            <a class="card-action" href="weather.html">Details →</a>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="forecast-strip" id="forecastStrip">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-card" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <h2 class="card-title">⚡ Quick Actions</h2>
+          </div>
+          <div class="card-body">
+            <div class="quick-actions">
+              <a href="marketplace.html" class="qa-btn qa-green">
+                <div class="qa-icon">🛒</div>
+                <div>
+                  <div class="qa-text">Post Listing</div>
+                  <div class="qa-sub">Sell your produce</div>
+                </div>
+              </a>
+              <a href="pest.html" class="qa-btn qa-amber">
+                <div class="qa-icon">🐛</div>
+                <div>
+                  <div class="qa-text">Report Pest</div>
+                  <div class="qa-sub">Alert community</div>
+                </div>
+              </a>
+              <a href="weather.html" class="qa-btn qa-sky">
+                <div class="qa-icon">🌤️</div>
+                <div>
+                  <div class="qa-text">Weather</div>
+                  <div class="qa-sub">Full advisory</div>
+                </div>
+              </a>
+              <a href="learning.html" class="qa-btn qa-purple">
+                <div class="qa-icon">📚</div>
+                <div>
+                  <div class="qa-text">Learn</div>
+                  <div class="qa-sub">Farming tips</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tip of the Day -->
+        <div class="tip-card">
+          <div class="tip-header">
+            <span class="tip-badge">💡 Tip of the Day</span>
+          </div>
+          <div class="tip-title" id="tipTitle">Loading tip...</div>
+          <div class="tip-text" style="margin-top:6px;" id="tipText"></div>
+        </div>
+
+      </div>
+    </div><!-- end main grid -->
+
+  </div><!-- end page-body -->
+</div><!-- end main -->
+
+<script>
+/* ── Auth guard ── */
+(function() {
+  const s = localStorage.getItem('agri_session');
+  if (!s) { window.location.href = 'index.html'; }
+})();
+
+/* ── Helpers ── */
+function getSession() { return JSON.parse(localStorage.getItem('agri_session') || 'null'); }
+function getUser(id) {
+  const users = JSON.parse(localStorage.getItem('agri_users') || '[]');
+  return users.find(u => u.id === id) || null;
+}
+function getListings() { return JSON.parse(localStorage.getItem('agri_listings') || '[]'); }
+function getPestReports() { return JSON.parse(localStorage.getItem('agri_pest_reports') || '[]'); }
+function getProgress(uid) { return JSON.parse(localStorage.getItem(`agri_progress_${uid}`) || '{}'); }
+function timeAgo(iso) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.floor(diff / 60000);
+  if (m < 1)  return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h/24)}d ago`;
+}
+
+/* ── Current date ── */
+function setDate() {
+  const now = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById('currentDate').textContent = now.toLocaleDateString('en-PH', opts);
+  const h = now.getHours();
+  const greet = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+  document.getElementById('timeOfDay').textContent = greet;
+}
+
+/* ── Load user ── */
+function loadUser() {
+  const sess = getSession();
+  if (!sess) return;
+  const user = getUser(sess.id);
+  if (!user) return;
+
+  const initials = user.avatar || (user.firstName[0] + user.lastName[0]).toUpperCase();
+  const fullName = `${user.firstName} ${user.lastName}`;
+
+  document.getElementById('bannerName').textContent = user.firstName;
+  document.getElementById('sidebarAvatar').textContent = initials;
+  document.getElementById('sidebarName').textContent = fullName;
+  document.getElementById('sidebarRole').textContent = user.farmType || 'Farmer';
+  document.getElementById('topbarAvatar').textContent = initials;
+  document.getElementById('weatherLoc').textContent = user.region || 'Philippines';
+  document.getElementById('statFarmType').textContent = user.farmType || 'Active';
+}
+
+/* ── Stats ── */
+function loadStats() {
+  const sess = getSession();
+  if (!sess) return;
+
+  const listings  = getListings().filter(l => l.userId === sess.id);
+  const pests     = getPestReports();
+  const progress  = getProgress(sess.id);
+  const doneCount = Object.values(progress).filter(v => v === true).length;
+
+  document.getElementById('statListings').textContent = listings.length;
+  document.getElementById('statPests').textContent    = pests.length;
+  document.getElementById('statModules').textContent  = doneCount;
+
+  document.getElementById('listingsBadge').textContent = getListings().length;
+}
+
+/* ── Activity Feed ── */
+function loadActivity() {
+  const sess = getSession();
+  if (!sess) return;
+
+  const listings = getListings().slice(-5).reverse();
+  const pests    = getPestReports().slice(-3).reverse();
+
+  const feed = document.getElementById('activityFeed');
+
+  let items = [];
+
+  listings.forEach(l => {
+    items.push({
+      icon: '🛒', dotClass: 'dot-green',
+      title: `New listing: ${l.name}`,
+      desc: `₱${l.price} · ${l.category} · Posted by ${l.sellerName}`,
+      time: l.createdAt
+    });
+  });
+
+  pests.forEach(p => {
+    items.push({
+      icon: '🐛', dotClass: 'dot-amber',
+      title: `Pest report: ${p.pest}`,
+      desc: `${p.crop} affected · ${p.location} · Severity: ${p.severity}`,
+      time: p.createdAt
+    });
+  });
+
+  // Sort by time
+  items.sort((a,b) => new Date(b.time) - new Date(a.time));
+  items = items.slice(0, 6);
+
+  if (items.length === 0) {
+    feed.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <div class="empty-text">No recent activity yet.<br>Start by posting a product or reporting a pest!</div>
+      </div>`;
+    return;
+  }
+
+  feed.innerHTML = items.map(it => `
+    <div class="activity-item">
+      <div class="activity-dot ${it.dotClass}">${it.icon}</div>
+      <div class="activity-content">
+        <div class="activity-title">${it.title}</div>
+        <div class="activity-desc">${it.desc}</div>
+      </div>
+      <div class="activity-time">${timeAgo(it.time)}</div>
+    </div>
+  `).join('');
+}
+
+/* ── Latest Listings ── */
+function loadLatestListings() {
+  const listings = getListings().slice(-4).reverse();
+  const container = document.getElementById('latestListings');
+
+  if (listings.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🛒</div>
+        <div class="empty-text">No listings yet.<br><a href="marketplace.html" style="color:var(--green-mid);font-weight:600;">Be the first to post!</a></div>
+      </div>`;
+    return;
+  }
+
+  const categoryEmoji = {
+    'Vegetables': '🥦', 'Grains': '🌾', 'Fruits': '🍊',
+    'Livestock': '🐄', 'Poultry': '🐔', 'Aquaculture': '🐟',
+    'Tools': '🔧', 'Seeds': '🌱', 'Others': '📦'
+  };
+
+  container.innerHTML = listings.map(l => `
+    <div class="module-item">
+      <div class="module-thumb" style="background:var(--green-light);">${categoryEmoji[l.category] || '📦'}</div>
+      <div class="module-info">
+        <div class="module-name">${l.name}</div>
+        <div class="module-meta">${l.category} · ${l.location} · by ${l.sellerName}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;font-size:0.9rem;color:var(--green-mid);">₱${Number(l.price).toLocaleString()}</div>
+        <div style="font-size:0.73rem;color:var(--gray-400);">${timeAgo(l.createdAt)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── Weather (mock data, region-aware) ── */
+const WEATHER_DATA = {
+  default: { temp:29, desc:'Partly Cloudy',   icon:'⛅', humidity:'78%', wind:'14 km/h', rain:'40%' },
+  'Region XI – Davao':       { temp:31, desc:'Hot & Humid',       icon:'☀️',  humidity:'82%', wind:'10 km/h', rain:'20%' },
+  'Region VII – Central Visayas':{ temp:30, desc:'Mostly Sunny',  icon:'🌤️', humidity:'74%', wind:'16 km/h', rain:'15%' },
+  'Region III – Central Luzon':  { temp:32, desc:'Hot & Sunny',   icon:'☀️',  humidity:'68%', wind:'18 km/h', rain:'10%' },
+  'Region V – Bicol':         { temp:27, desc:'Rainy & Overcast', icon:'🌧️', humidity:'88%', wind:'22 km/h', rain:'80%' },
+  'Region II – Cagayan Valley':  { temp:28, desc:'Cloudy',        icon:'🌥️', humidity:'76%', wind:'12 km/h', rain:'35%' },
+};
+
+function loadWeather() {
+  const sess = getSession();
+  const user = sess ? getUser(sess.id) : null;
+  const region = user ? user.region : '';
+
+  const w = WEATHER_DATA[region] || WEATHER_DATA.default;
+  document.getElementById('weatherTemp').innerHTML = `${w.temp}<sup>°C</sup>`;
+  document.getElementById('weatherDesc').textContent = w.desc;
+  document.getElementById('weatherIcon').textContent = w.icon;
+  document.getElementById('weatherHumidity').textContent = w.humidity;
+  document.getElementById('weatherWind').textContent = w.wind;
+  document.getElementById('weatherRain').textContent = w.rain;
+}
+
+/* ── 7-day forecast ── */
+function loadForecast() {
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const icons = ['☀️','⛅','🌤️','🌧️','⛅','☀️','🌤️'];
+  const highs = [32,30,28,27,29,31,30];
+  const lows  = [24,23,22,21,22,23,23];
+
+  const now = new Date();
+  const strip = document.getElementById('forecastStrip');
+  strip.innerHTML = Array.from({length:7}, (_,i) => {
+    const d = new Date(now); d.setDate(d.getDate() + i);
+    const name = i === 0 ? 'Today' : days[d.getDay()];
+    return `
+      <div class="forecast-day${i===0?' today':''}">
+        <div class="forecast-day-name">${name}</div>
+        <div class="forecast-day-icon">${icons[i]}</div>
+        <div class="forecast-day-temp">${highs[i]}°</div>
+        <div class="forecast-day-low">${lows[i]}°</div>
+      </div>`;
+  }).join('');
+}
+
+/* ── Tip of the Day ── */
+const TIPS = [
+  { title:"Use crop rotation to improve soil health", text:"Alternating crops each season helps prevent soil depletion, reduces pests, and improves overall yield. Try rotating legumes with rice or corn." },
+  { title:"Water early morning or late afternoon", text:"Watering during cooler hours reduces evaporation by up to 30%, ensuring your plants absorb more moisture and your water costs stay low." },
+  { title:"Intercropping increases biodiversity", text:"Planting two or more crops together can reduce pest pressure, improve pollination, and maximize land use — especially effective for small farms." },
+  { title:"Compost kitchen scraps to enrich soil", text:"Vegetable peels, coffee grounds, and eggshells are free organic matter. Composting them returns nutrients to your soil and reduces waste." },
+  { title:"Monitor your crops early for pests", text:"Walking your fields in the early morning lets you spot pest damage before it spreads. Early detection saves up to 60% of potential crop loss." },
+  { title:"Apply mulch to retain soil moisture", text:"A 5–8 cm layer of organic mulch around plants reduces water evaporation, moderates soil temperature, and suppresses weed growth." },
+  { title:"Record your harvest dates and yields", text:"Keeping a simple farm diary helps you identify patterns, optimize planting schedules, and make better decisions each season." },
+];
+
+function loadTip() {
+  const tip = TIPS[new Date().getDate() % TIPS.length];
+  document.getElementById('tipTitle').textContent = tip.title;
+  document.getElementById('tipText').textContent  = tip.text;
+}
+
+/* ── Sidebar toggle ── */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+/* ── Logout ── */
+function handleLogout() {
+  if (confirm('Are you sure you want to log out?')) {
+    localStorage.removeItem('agri_session');
+    window.location.href = 'index.html';
+  }
+}
+
+/* ── Init ── */
+setDate();
+loadUser();
+loadStats();
+loadActivity();
+loadLatestListings();
+loadWeather();
+loadForecast();
+loadTip();
+</script>
+</body>
+</html>

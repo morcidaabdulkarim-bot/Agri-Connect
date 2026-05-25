@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile — Agri-Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:    #1a3c2e;
+      --green-mid:     #2d6a4f;
+      --green-bright:  #52b788;
+      --green-light:   #d8f3dc;
+      --green-pale:    #f0faf4;
+      --amber:         #f4a261;
+      --amber-dark:    #e76f51;
+      --amber-light:   #fff3e8;
+      --sky:           #48cae4;
+      --sky-light:     #e8f8fc;
+      --purple:        #9b72cf;
+      --purple-light:  #f3eeff;
+      --cream:         #fdf8f0;
+      --white:         #ffffff;
+      --gray-50:       #fafaf8;
+      --gray-100:      #f3f2ee;
+      --gray-200:      #e8e5de;
+      --gray-400:      #b8b3a8;
+      --gray-500:      #8a8578;
+      --gray-700:      #4a4740;
+      --text:          #1e1c18;
+      --sidebar-w:     260px;
+      --topbar-h:      72px;
+      --radius:        16px;
+      --radius-sm:     10px;
+      --radius-xs:     7px;
+      --shadow-sm:     0 1px 4px rgba(26,60,46,0.08);
+      --shadow-md:     0 4px 20px rgba(26,60,46,0.10);
+      --shadow-lg:     0 12px 40px rgba(26,60,46,0.14);
+      --transition:    0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-100);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ═══════════ SIDEBAR ═══════════ */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--green-deep);
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform var(--transition);
+      overflow: hidden;
+    }
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(82,183,136,0.12) 0%, transparent 70%);
+      bottom: 60px; left: -80px;
+      pointer-events: none;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 28px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green-bright), var(--amber));
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .brand-badge {
+      font-size: 0.62rem;
+      background: rgba(82,183,136,0.2);
+      color: var(--green-bright);
+      padding: 2px 7px;
+      border-radius: 99px;
+      border: 1px solid rgba(82,183,136,0.3);
+      margin-left: 4px;
+    }
+    .sidebar-nav { flex: 1; padding: 20px 14px; overflow-y: auto; }
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.28);
+      padding: 14px 10px 8px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      color: rgba(255,255,255,0.62);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+      transition: all var(--transition);
+      position: relative;
+      cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.92); }
+    .nav-item.active { background: rgba(82,183,136,0.18); color: var(--green-bright); }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 3px;
+      background: var(--green-bright);
+      border-radius: 0 4px 4px 0;
+    }
+    .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+    .nav-badge {
+      margin-left: auto;
+      background: var(--amber);
+      color: var(--white);
+      font-size: 0.68rem; font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      min-width: 20px; text-align: center;
+    }
+    .sidebar-footer {
+      padding: 16px 14px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .user-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .user-card:hover { background: rgba(255,255,255,0.06); }
+    .user-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--white); flex-shrink: 0;
+    }
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 0.85rem; font-weight: 600; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: 0.73rem; color: rgba(255,255,255,0.4); }
+    .logout-btn {
+      background: none; border: none;
+      color: rgba(255,255,255,0.35);
+      cursor: pointer; font-size: 1rem;
+      padding: 4px; transition: color var(--transition); flex-shrink: 0;
+    }
+    .logout-btn:hover { color: var(--amber); }
+
+    /* ═══════════ MAIN CONTENT ═══════════ */
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* TOP BAR */
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--gray-700); padding: 6px; }
+    .page-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--gray-500); }
+    .breadcrumb-sep { color: var(--gray-400); }
+    .breadcrumb-current { color: var(--text); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-date { font-size: 0.83rem; color: var(--gray-500); display: flex; align-items: center; gap: 6px; }
+    .topbar-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; color: var(--white);
+      cursor: pointer;
+      border: 2px solid var(--green-light);
+      transition: border-color var(--transition);
+    }
+    .topbar-avatar:hover { border-color: var(--green-bright); }
+
+    /* ═══════════ PAGE BODY ═══════════ */
+    .page-body { padding: 32px; flex: 1; }
+
+    /* ── Profile Header Banner ── */
+    .profile-banner {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.4s ease both;
+    }
+    .profile-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(82,183,136,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 80%, rgba(244,162,97,0.10) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .banner-deco { position: absolute; right: -50px; top: -50px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.07); pointer-events: none; }
+    .banner-deco-2 { position: absolute; right: 50px; top: -90px; width: 160px; height: 160px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.05); pointer-events: none; }
+
+    .profile-banner-inner {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 28px;
+      flex-wrap: wrap;
+    }
+    .profile-avatar-large {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--amber));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--white);
+      border: 3px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .profile-banner-info { flex: 1; }
+    .profile-banner-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; color: var(--white);
+      letter-spacing: -0.02em; margin-bottom: 6px;
+    }
+    .profile-banner-meta {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .profile-meta-tag {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.83rem; color: rgba(255,255,255,0.65);
+    }
+    .profile-member-since {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .profile-banner-actions { display: flex; gap: 10px; margin-left: auto; align-items: flex-start; }
+    .btn-edit-profile {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      backdrop-filter: blur(8px);
+    }
+    .btn-edit-profile:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── Stats Row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: all var(--transition);
+      animation: fadeUp 0.5s ease both;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.10s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.20s; }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .stat-icon-wrap { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .stat-icon-green  { background: var(--green-light); }
+    .stat-icon-amber  { background: var(--amber-light); }
+    .stat-icon-sky    { background: var(--sky-light); }
+    .stat-icon-purple { background: var(--purple-light); }
+    .stat-info { flex: 1; }
+    .stat-value { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--text); line-height: 1.1; margin-bottom: 4px; }
+    .stat-label-text { font-size: 0.8rem; color: var(--gray-500); font-weight: 500; }
+
+    /* ── Two Column Layout ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      animation: fadeUp 0.5s ease both;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-action {
+      font-size: 0.82rem; color: var(--green-mid);
+      font-weight: 600; text-decoration: none;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .card-action:hover { color: var(--green-bright); }
+    .card-body { padding: 24px; }
+
+    /* ── Profile Info List ── */
+    .info-list { display: flex; flex-direction: column; gap: 16px; }
+    .info-item {
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .info-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-xs);
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .info-detail { flex: 1; }
+    .info-label { font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-500); margin-bottom: 2px; }
+    .info-value { font-size: 0.92rem; color: var(--text); font-weight: 500; }
+    .info-value.muted { color: var(--gray-500); font-style: italic; }
+
+    /* ── Bio ── */
+    .bio-text {
+      font-size: 0.9rem; color: var(--gray-700);
+      line-height: 1.7;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .bio-text.empty { color: var(--gray-400); font-style: italic; }
+
+    /* ── Crops Tags ── */
+    .crops-area { padding: 16px 24px; border-bottom: 1px solid var(--gray-200); }
+    .crops-label { font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-500); margin-bottom: 10px; }
+    .crop-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .crop-tag {
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 12px;
+      background: var(--green-pale);
+      border: 1px solid var(--green-light);
+      border-radius: 99px;
+      font-size: 0.8rem; color: var(--green-mid);
+      font-weight: 500;
+    }
+    .crop-tag.empty-tag { color: var(--gray-400); border-color: var(--gray-200); background: var(--gray-100); font-style: italic; }
+
+    /* ── Tab Navigation ── */
+    .tab-nav {
+      display: flex; gap: 0;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 24px;
+      overflow-x: auto;
+    }
+    .tab-nav-btn {
+      display: flex; align-items: center; gap: 7px;
+      padding: 14px 18px;
+      border: none; background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--gray-500);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .tab-nav-btn:hover { color: var(--text); }
+    .tab-nav-btn.active { color: var(--green-mid); border-bottom-color: var(--green-mid); font-weight: 600; }
+    .tab-count {
+      background: var(--gray-100); color: var(--gray-500);
+      font-size: 0.72rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px;
+    }
+    .tab-nav-btn.active .tab-count { background: var(--green-light); color: var(--green-mid); }
+
+    /* ── Tab Panels ── */
+    .tab-panel { display: none; padding: 24px; }
+    .tab-panel.active { display: block; }
+
+    /* ── Listing cards in profile ── */
+    .my-listings-grid { display: flex; flex-direction: column; gap: 12px; }
+    .my-listing-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .my-listing-item:hover { background: var(--green-pale); border-color: var(--green-light); }
+    .listing-thumb {
+      width: 48px; height: 48px; border-radius: var(--radius-xs);
+      background: var(--green-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .listing-info { flex: 1; min-width: 0; }
+    .listing-name { font-size: 0.92rem; font-weight: 600; color: var(--text); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .listing-meta { font-size: 0.78rem; color: var(--gray-500); }
+    .listing-price { font-weight: 700; font-size: 0.92rem; color: var(--green-mid); white-space: nowrap; }
+    .listing-delete-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--gray-400); font-size: 1rem; padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      transition: all var(--transition);
+    }
+    .listing-delete-btn:hover { color: var(--amber-dark); background: var(--amber-light); }
+
+    /* ── Pest reports ── */
+    .pest-report-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      transition: all var(--transition);
+    }
+    .pest-report-item:hover { background: var(--amber-light); border-color: #fcd9b5; }
+    .pest-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--amber); margin-top: 5px; flex-shrink: 0;
+    }
+    .pest-dot.high { background: var(--amber-dark); }
+    .pest-dot.low { background: var(--green-bright); }
+    .pest-info { flex: 1; }
+    .pest-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .pest-meta { font-size: 0.78rem; color: var(--gray-500); }
+    .pest-severity {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 99px;
+      white-space: nowrap;
+    }
+    .severity-high { background: #fee2e2; color: #b91c1c; }
+    .severity-moderate { background: var(--amber-light); color: #9a4c00; }
+    .severity-low { background: var(--green-light); color: var(--green-mid); }
+
+    /* ── Progress modules ── */
+    .module-progress-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      transition: all var(--transition);
+    }
+    .module-progress-item:hover { background: var(--purple-light); border-color: #d4b8f5; }
+    .module-check {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; flex-shrink: 0;
+    }
+    .module-check.done { background: var(--green-light); color: var(--green-mid); }
+    .module-check.not-done { background: var(--gray-200); color: var(--gray-400); }
+    .module-prog-info { flex: 1; }
+    .module-prog-name { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .module-prog-tag { font-size: 0.73rem; color: var(--gray-500); }
+    .module-done-badge {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px;
+      background: var(--green-light); color: var(--green-mid);
+    }
+    .module-todo-badge {
+      font-size: 0.72rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 99px;
+      background: var(--gray-100); color: var(--gray-500);
+    }
+
+    /* ── Settings Panel ── */
+    .settings-section { margin-bottom: 28px; }
+    .settings-section-title {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gray-500);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .settings-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .settings-row:last-child { border-bottom: none; }
+    .settings-row-info { flex: 1; }
+    .settings-row-label { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .settings-row-desc { font-size: 0.78rem; color: var(--gray-500); }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      width: 44px; height: 24px;
+      flex-shrink: 0;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0;
+      background: var(--gray-300);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--white);
+      bottom: 3px; left: 3px;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+    .toggle input:checked + .toggle-slider { background: var(--green-mid); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+    /* Danger zone */
+    .danger-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      border: 1.5px solid #fca5a5;
+      border-radius: var(--radius-sm);
+      background: #fef2f2;
+      color: #b91c1c;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.86rem; font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .danger-btn:hover { background: #b91c1c; color: var(--white); }
+
+    /* ── Edit Profile Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26,60,46,0.5);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 100%; max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform 0.25s;
+    }
+    .modal-overlay.show .modal { transform: none; }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 0;
+      background: var(--white);
+      z-index: 10;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--text);
+    }
+    .modal-close {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-xs);
+      background: var(--gray-100);
+      border: none; cursor: pointer;
+      font-size: 1rem; color: var(--gray-700);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .modal-close:hover { background: var(--gray-200); }
+    .modal-body { padding: 28px; }
+    .modal-footer {
+      display: flex; justify-content: flex-end; gap: 12px;
+      padding: 20px 28px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* Form elements in modal */
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block;
+      font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--gray-700); margin-bottom: 7px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem; color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus { border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(82,183,136,0.12); }
+    .form-input::placeholder { color: var(--gray-400); }
+    select.form-input { appearance: none; cursor: pointer; }
+    textarea.form-input { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(45,106,79,0.28);
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--gray-700);
+      border: 1.5px solid var(--gray-200);
+    }
+    .btn-ghost:hover { background: var(--gray-100); }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center; padding: 40px 24px;
+      color: var(--gray-400);
+    }
+    .empty-icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .empty-text { font-size: 0.88rem; line-height: 1.6; }
+    .empty-text a { color: var(--green-mid); font-weight: 600; text-decoration: none; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 32px; right: 32px;
+      background: var(--green-deep);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 10px;
+      z-index: 999;
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .toast.show { transform: none; opacity: 1; }
+
+    /* ── Mobile overlay ── */
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(26,60,46,0.5);
+      z-index: 99;
+    }
+    .sidebar-overlay.show { display: block; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: none; }
+      .sidebar-overlay { display: none; }
+      .sidebar-overlay.show { display: block; }
+      .main { margin-left: 0; }
+      .hamburger { display: block; }
+      .topbar { padding: 0 20px; }
+      .page-body { padding: 20px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .profile-banner-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .profile-banner-actions { margin-left: 0; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr; }
+      .tab-nav { padding: 0 16px; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🌱</div>
+    <div>
+      <div class="brand-text">Agri-Connect <span class="brand-badge">Beta</span></div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item" href="dashboard.html"><span class="nav-icon">🏠</span> Dashboard</a>
+    <a class="nav-item" href="marketplace.html">
+      <span class="nav-icon">🛒</span> Marketplace
+      <span class="nav-badge" id="listingsBadge">0</span>
+    </a>
+    <a class="nav-item" href="weather.html"><span class="nav-icon">🌤️</span> Weather</a>
+
+    <div class="nav-section-label">Tools</div>
+    <a class="nav-item" href="pest.html"><span class="nav-icon">🐛</span> Pest & Disease</a>
+    <a class="nav-item" href="learning.html"><span class="nav-icon">📚</span> Learning Hub</a>
+
+    <div class="nav-section-label">Account</div>
+    <a class="nav-item active" href="profile.html"><span class="nav-icon">👤</span> My Profile</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="window.location.href='profile.html'">
+      <div class="user-avatar" id="sidebarAvatar">AC</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole">Farmer</div>
+      </div>
+      <button class="logout-btn" onclick="event.stopPropagation(); handleLogout()" title="Logout">⏻</button>
+    </div>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="page-breadcrumb">
+        <span>Agri-Connect</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">My Profile</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date" id="topbarDate">📅 —</div>
+      <div class="topbar-avatar" id="topbarAvatar">AC</div>
+    </div>
+  </header>
+
+  <!-- PAGE BODY -->
+  <div class="page-body">
+
+    <!-- Profile Banner -->
+    <div class="profile-banner">
+      <div class="banner-deco"></div>
+      <div class="banner-deco-2"></div>
+      <div class="profile-banner-inner">
+        <div class="profile-avatar-large" id="bannerAvatar">AC</div>
+        <div class="profile-banner-info">
+          <div class="profile-banner-name" id="bannerName">Loading...</div>
+          <div class="profile-banner-meta">
+            <div class="profile-meta-tag" id="bannerRegion">📍 —</div>
+            <div class="profile-meta-tag" id="bannerFarmType">🌾 —</div>
+            <div class="profile-meta-tag" id="bannerFarmSize" style="display:none;">📐 —</div>
+          </div>
+          <div class="profile-member-since" id="bannerJoinDate">Member since —</div>
+        </div>
+        <div class="profile-banner-actions">
+          <button class="btn-edit-profile" onclick="openEditModal()">✏️ Edit Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-green">🛒</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statListings">0</div>
+          <div class="stat-label-text">My Listings</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-amber">🐛</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statPests">0</div>
+          <div class="stat-label-text">Pest Reports</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-purple">📚</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statModules">0</div>
+          <div class="stat-label-text">Modules Done</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-sky">📅</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statDays">0</div>
+          <div class="stat-label-text">Days Active</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Grid -->
+    <div class="profile-grid">
+
+      <!-- LEFT: Info Card -->
+      <div>
+        <div class="card" style="animation-delay:0.1s;">
+          <div class="card-header">
+            <div class="card-title">👤 Farmer Info</div>
+            <span class="card-action" onclick="openEditModal()">Edit →</span>
+          </div>
+
+          <!-- Bio -->
+          <div class="bio-text" id="profileBio"></div>
+
+          <!-- Crops -->
+          <div class="crops-area">
+            <div class="crops-label">Crops Grown</div>
+            <div class="crop-tags" id="cropTagsContainer"></div>
+          </div>
+
+          <!-- Info List -->
+          <div class="card-body">
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div class="info-detail">
+                  <div class="info-label">Email</div>
+                  <div class="info-value" id="infoEmail">—</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-detail">
+                  <div class="info-label">Region</div>
+                  <div class="info-value" id="infoRegion">—</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">🌾</div>
+                <div class="info-detail">
+                  <div class="info-label">Farm Type</div>
+                  <div class="info-value" id="infoFarmType">—</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">📐</div>
+                <div class="info-detail">
+                  <div class="info-label">Farm Size</div>
+                  <div class="info-value" id="infoFarmSize">—</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">📅</div>
+                <div class="info-detail">
+                  <div class="info-label">Member Since</div>
+                  <div class="info-value" id="infoJoinDate">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Tabs Card -->
+      <div>
+        <div class="card" style="animation-delay:0.2s;">
+          <div class="tab-nav" id="tabNav">
+            <button class="tab-nav-btn active" onclick="switchTab('listings', this)">
+              🛒 My Listings <span class="tab-count" id="tabCountListings">0</span>
+            </button>
+            <button class="tab-nav-btn" onclick="switchTab('pests', this)">
+              🐛 Reports <span class="tab-count" id="tabCountPests">0</span>
+            </button>
+            <button class="tab-nav-btn" onclick="switchTab('progress', this)">
+              📚 Progress <span class="tab-count" id="tabCountProgress">0</span>
+            </button>
+            <button class="tab-nav-btn" onclick="switchTab('settings', this)">
+              ⚙️ Settings
+            </button>
+          </div>
+
+          <!-- Tab: My Listings -->
+          <div class="tab-panel active" id="tab-listings">
+            <div class="my-listings-grid" id="myListingsContainer"></div>
+          </div>
+
+          <!-- Tab: Pest Reports -->
+          <div class="tab-panel" id="tab-pests">
+            <div id="myPestContainer"></div>
+          </div>
+
+          <!-- Tab: Learning Progress -->
+          <div class="tab-panel" id="tab-progress">
+            <div id="myProgressContainer"></div>
+          </div>
+
+          <!-- Tab: Settings -->
+          <div class="tab-panel" id="tab-settings">
+            <div class="settings-section">
+              <div class="settings-section-title">Notifications</div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Weather Alerts</div>
+                  <div class="settings-row-desc">Receive alerts for severe weather in your region</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="toggleWeather" checked onchange="saveSettings()">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Pest Outbreak Alerts</div>
+                  <div class="settings-row-desc">Get notified when pest reports spike in your area</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="togglePest" checked onchange="saveSettings()">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Marketplace Updates</div>
+                  <div class="settings-row-desc">Notify me when new listings match my crops</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="toggleMarket" onchange="saveSettings()">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Learning Reminders</div>
+                  <div class="settings-row-desc">Weekly reminders to complete learning modules</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="toggleLearn" onchange="saveSettings()">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-section-title">Display</div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Show Farm Size Publicly</div>
+                  <div class="settings-row-desc">Other farmers can see your farm size in listings</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="toggleShowFarm" checked onchange="saveSettings()">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-section-title">Danger Zone</div>
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="danger-btn" onclick="confirmClearData()">
+                  🗑️ Clear All My Data
+                </button>
+                <button class="danger-btn" onclick="handleLogout()">
+                  ⏻ Sign Out
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /profile-grid -->
+
+  </div><!-- /page-body -->
+</div><!-- /main -->
+
+<!-- ═══════ EDIT PROFILE MODAL ═══════ -->
+<div class="modal-overlay" id="editModal" onclick="handleModalOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Edit Profile</div>
+      <button class="modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="editAlert" style="display:none;margin-bottom:16px;padding:12px 16px;border-radius:var(--radius-sm);font-size:0.86rem;"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" id="editFirst" placeholder="Juan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" id="editLast" placeholder="dela Cruz">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Bio / About Me</label>
+        <textarea class="form-input" id="editBio" placeholder="Tell the community a little about your farm and yourself..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Region</label>
+          <select class="form-input" id="editRegion">
+            <option value="">Select region</option>
+            <option>Region I – Ilocos</option>
+            <option>Region II – Cagayan Valley</option>
+            <option>Region III – Central Luzon</option>
+            <option>Region IV-A – CALABARZON</option>
+            <option>Region V – Bicol</option>
+            <option>Region VI – Western Visayas</option>
+            <option>Region VII – Central Visayas</option>
+            <option>Region VIII – Eastern Visayas</option>
+            <option>Region IX – Zamboanga</option>
+            <option>Region X – Northern Mindanao</option>
+            <option>Region XI – Davao</option>
+            <option>Region XII – SOCCSKSARGEN</option>
+            <option>CAR</option>
+            <option>NCR</option>
+            <option>BARMM</option>
+            <option>MIMAROPA</option>
+            <option>Caraga</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Farm Type</label>
+          <select class="form-input" id="editFarmType">
+            <option value="">Select type</option>
+            <option>Rice Farm</option>
+            <option>Vegetable Farm</option>
+            <option>Fruit Orchard</option>
+            <option>Livestock</option>
+            <option>Poultry</option>
+            <option>Aquaculture</option>
+            <option>Mixed Farming</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Farm Size (hectares)</label>
+          <input type="text" class="form-input" id="editFarmSize" placeholder="e.g. 2.5 ha">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="text" class="form-input" id="editPhone" placeholder="e.g. 09xxxxxxxxx">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Crops Grown</label>
+        <input type="text" class="form-input" id="editCrops" placeholder="e.g. Rice, Corn, Tomatoes (comma-separated)">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProfile()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ <span id="toastMsg">Saved!</span></div>
+
+<script>
+  // ═══════════════════════════════════════
+  //  STORAGE HELPERS
+  // ═══════════════════════════════════════
+  function getSession()  { return JSON.parse(localStorage.getItem('agri_session') || 'null'); }
+  function getUsers()    { return JSON.parse(localStorage.getItem('agri_users') || '[]'); }
+  function saveUsers(u)  { localStorage.setItem('agri_users', JSON.stringify(u)); }
+  function getUser(id)   { return getUsers().find(u => u.id === id) || null; }
+  function getListings() { return JSON.parse(localStorage.getItem('agri_listings') || '[]'); }
+  function saveListings(l){ localStorage.setItem('agri_listings', JSON.stringify(l)); }
+  function getPestReports(){ return JSON.parse(localStorage.getItem('agri_pest_reports') || '[]'); }
+  function getProgress(uid){ return JSON.parse(localStorage.getItem(`agri_progress_${uid}`) || '{}'); }
+  function getSettings(uid){ return JSON.parse(localStorage.getItem(`agri_settings_${uid}`) || '{}'); }
+  function saveSettingsData(uid, obj){ localStorage.setItem(`agri_settings_${uid}`, JSON.stringify(obj)); }
+
+  // Auth guard
+  (function() {
+    const sess = getSession();
+    if (!sess) { window.location.href = 'index.html'; }
+  })();
+
+  // ═══════════════════════════════════════
+  //  LOAD PAGE
+  // ═══════════════════════════════════════
+  let currentUser = null;
+  let currentSession = null;
+
+  function init() {
+    currentSession = getSession();
+    currentUser = getUser(currentSession.id);
+    if (!currentUser) { window.location.href = 'index.html'; return; }
+
+    setDate();
+    renderBanner();
+    renderSidebar();
+    renderInfoCard();
+    renderStats();
+    renderMyListings();
+    renderMyPestReports();
+    renderMyProgress();
+    loadSettings();
+    document.getElementById('listingsBadge').textContent = getListings().length;
+  }
+
+  function setDate() {
+    const now = new Date();
+    const opts = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+    document.getElementById('topbarDate').innerHTML = `📅 ${now.toLocaleDateString('en-PH', opts)}`;
+  }
+
+  // ── Banner ──
+  function renderBanner() {
+    const u = currentUser;
+    const initials = ((u.firstName||'')[0]||(u.avatar||'')[0]||'A').toUpperCase() +
+                     ((u.lastName||'')[1]||(u.avatar||'')[1]||'C').toUpperCase();
+    const avatarLetters = u.avatar || ((u.firstName[0]||'') + (u.lastName[0]||'')).toUpperCase();
+
+    document.getElementById('bannerAvatar').textContent    = avatarLetters;
+    document.getElementById('topbarAvatar').textContent    = avatarLetters;
+    document.getElementById('bannerName').textContent      = `${u.firstName} ${u.lastName}`;
+    document.getElementById('bannerRegion').textContent    = `📍 ${u.region || '—'}`;
+    document.getElementById('bannerFarmType').textContent  = `🌾 ${u.farmType || '—'}`;
+
+    if (u.farmSize) {
+      document.getElementById('bannerFarmSize').style.display = 'flex';
+      document.getElementById('bannerFarmSize').textContent   = `📐 ${u.farmSize}`;
+    }
+
+    const joined = u.joinDate ? new Date(u.joinDate) : new Date();
+    document.getElementById('bannerJoinDate').textContent =
+      `Member since ${joined.toLocaleDateString('en-PH', { month: 'long', year: 'numeric' })}`;
+  }
+
+  // ── Sidebar ──
+  function renderSidebar() {
+    const u = currentUser;
+    const avatarLetters = u.avatar || ((u.firstName[0]||'') + (u.lastName[0]||'')).toUpperCase();
+    document.getElementById('sidebarAvatar').textContent = avatarLetters;
+    document.getElementById('sidebarName').textContent   = `${u.firstName} ${u.lastName}`;
+    document.getElementById('sidebarRole').textContent   = u.farmType || 'Farmer';
+  }
+
+  // ── Info Card ──
+  function renderInfoCard() {
+    const u = currentUser;
+
+    // Bio
+    const bioEl = document.getElementById('profileBio');
+    if (u.bio && u.bio.trim()) {
+      bioEl.textContent = u.bio;
+      bioEl.classList.remove('empty');
+    } else {
+      bioEl.textContent = 'No bio added yet. Click "Edit Profile" to tell the community about yourself.';
+      bioEl.classList.add('empty');
+    }
+
+    // Crops
+    const container = document.getElementById('cropTagsContainer');
+    const cropIcons = { 'rice':'🌾','corn':'🌽','tomato':'🍅','eggplant':'🍆','coconut':'🥥','banana':'🍌','mango':'🥭','vegetables':'🥦','onion':'🧅','garlic':'🧄','default':'🌱' };
+    if (u.crops && u.crops.trim()) {
+      const tags = u.crops.split(',').map(c => c.trim()).filter(Boolean);
+      container.innerHTML = tags.map(t => {
+        const key = Object.keys(cropIcons).find(k => t.toLowerCase().includes(k)) || 'default';
+        return `<span class="crop-tag">${cropIcons[key]} ${t}</span>`;
+      }).join('');
+    } else {
+      container.innerHTML = '<span class="crop-tag empty-tag">No crops listed yet</span>';
+    }
+
+    // Info fields
+    document.getElementById('infoEmail').textContent    = u.email || '—';
+    document.getElementById('infoRegion').textContent   = u.region || '—';
+    document.getElementById('infoFarmType').textContent = u.farmType || '—';
+    document.getElementById('infoFarmSize').textContent = u.farmSize || 'Not specified';
+
+    const joined = u.joinDate ? new Date(u.joinDate) : new Date();
+    document.getElementById('infoJoinDate').textContent =
+      joined.toLocaleDateString('en-PH', { weekday: undefined, month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
+  // ── Stats ──
+  function renderStats() {
+    const uid = currentSession.id;
+    const myListings = getListings().filter(l => l.userId === uid);
+    const myPests    = getPestReports().filter(p => p.userId === uid);
+    const progress   = getProgress(uid);
+    const doneCount  = Object.values(progress).filter(v => v === true).length;
+
+    document.getElementById('statListings').textContent = myListings.length;
+    document.getElementById('statPests').textContent    = myPests.length;
+    document.getElementById('statModules').textContent  = doneCount;
+
+    const joined = currentUser.joinDate ? new Date(currentUser.joinDate) : new Date();
+    const daysActive = Math.max(1, Math.round((Date.now() - joined.getTime()) / 86400000));
+    document.getElementById('statDays').textContent = daysActive;
+
+    document.getElementById('tabCountListings').textContent = myListings.length;
+    document.getElementById('tabCountPests').textContent    = myPests.length;
+    document.getElementById('tabCountProgress').textContent = doneCount;
+  }
+
+  // ── My Listings ──
+  const CATEGORY_EMOJI = {
+    'Vegetables':'🥦','Grains':'🌾','Fruits':'🍊',
+    'Livestock':'🐄','Poultry':'🐔','Aquaculture':'🐟',
+    'Tools':'🔧','Seeds':'🌱','Others':'📦'
+  };
+
+  function renderMyListings() {
+    const uid = currentSession.id;
+    const listings = getListings().filter(l => l.userId === uid).reverse();
+    const container = document.getElementById('myListingsContainer');
+
+    if (listings.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🛒</div>
+          <div class="empty-text">You haven't posted any listings yet.<br>
+            <a href="marketplace.html">Go to Marketplace →</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = listings.map(l => `
+      <div class="my-listing-item" id="listing-${l.id}">
+        <div class="listing-thumb">${CATEGORY_EMOJI[l.category] || '📦'}</div>
+        <div class="listing-info">
+          <div class="listing-name">${escHtml(l.name)}</div>
+          <div class="listing-meta">${l.category} · ${l.location} · ${timeAgo(l.createdAt)}</div>
+        </div>
+        <div class="listing-price">₱${Number(l.price).toLocaleString()}</div>
+        <button class="listing-delete-btn" onclick="deleteListing('${l.id}')" title="Delete listing">🗑️</button>
+      </div>
+    `).join('');
+  }
+
+  function deleteListing(id) {
+    if (!confirm('Delete this listing?')) return;
+    const all = getListings().filter(l => l.id !== id);
+    saveListings(all);
+    renderMyListings();
+    renderStats();
+    document.getElementById('listingsBadge').textContent = all.length;
+    showToast('Listing deleted.');
+  }
+
+  // ── My Pest Reports ──
+  function renderMyPestReports() {
+    const uid = currentSession.id;
+    const reports = getPestReports().filter(p => p.userId === uid).reverse();
+    const container = document.getElementById('myPestContainer');
+
+    if (reports.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🐛</div>
+          <div class="empty-text">No pest reports submitted yet.<br>
+            <a href="pest.html">Go to Pest & Disease →</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const severityClass = { 'High':'severity-high','Moderate':'severity-moderate','Low':'severity-low' };
+    const dotClass = { 'High':'high','Moderate':'','Low':'low' };
+
+    container.innerHTML = reports.map(r => `
+      <div class="pest-report-item">
+        <div class="pest-dot ${dotClass[r.severity] || ''}"></div>
+        <div class="pest-info">
+          <div class="pest-title">${escHtml(r.pest)}</div>
+          <div class="pest-meta">${r.crop} · ${r.location} · ${timeAgo(r.createdAt)}</div>
+        </div>
+        <span class="pest-severity ${severityClass[r.severity] || ''}">${r.severity}</span>
+      </div>
+    `).join('');
+  }
+
+  // ── Learning Progress ──
+  const ALL_MODULES = [
+    { id:'m01', title:'Soil Health Fundamentals',         tag:'Soil' },
+    { id:'m02', title:'Irrigation Techniques for Farmers',tag:'Irrigation' },
+    { id:'m03', title:'Integrated Pest Management',       tag:'Pest Control' },
+    { id:'m04', title:'Post-Harvest Handling',            tag:'Harvesting' },
+    { id:'m05', title:'Farm Business Basics',             tag:'Business' },
+    { id:'m06', title:'Crop Rotation Strategies',         tag:'Soil' },
+    { id:'m07', title:'Organic Farming Methods',          tag:'Soil' },
+    { id:'m08', title:'Water Conservation',               tag:'Irrigation' },
+    { id:'m09', title:'Seed Selection & Storage',         tag:'Harvesting' },
+    { id:'m10', title:'Market Pricing for Farmers',       tag:'Business' },
+  ];
+
+  function renderMyProgress() {
+    const uid = currentSession.id;
+    const progress = getProgress(uid);
+    const container = document.getElementById('myProgressContainer');
+
+    const done = ALL_MODULES.filter(m => progress[m.id] === true);
+    const todo = ALL_MODULES.filter(m => !progress[m.id]);
+
+    let html = '';
+
+    if (done.length > 0) {
+      html += `<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--green-mid);margin-bottom:10px;">✅ Completed (${done.length})</div>`;
+      html += done.map(m => `
+        <div class="module-progress-item">
+          <div class="module-check done">✓</div>
+          <div class="module-prog-info">
+            <div class="module-prog-name">${m.title}</div>
+            <div class="module-prog-tag">${m.tag}</div>
+          </div>
+          <span class="module-done-badge">Done</span>
+        </div>`).join('');
+    }
+
+    if (todo.length > 0) {
+      html += `<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-500);margin:16px 0 10px;">📖 To Do (${todo.length})</div>`;
+      html += todo.map(m => `
+        <div class="module-progress-item">
+          <div class="module-check not-done">○</div>
+          <div class="module-prog-info">
+            <div class="module-prog-name">${m.title}</div>
+            <div class="module-prog-tag">${m.tag}</div>
+          </div>
+          <span class="module-todo-badge"><a href="learning.html" style="color:var(--gray-500);text-decoration:none;">Start →</a></span>
+        </div>`).join('');
+    }
+
+    if (done.length === 0 && todo.length === 0) {
+      html = `<div class="empty-state"><div class="empty-icon">📚</div><div class="empty-text">No modules available.<br><a href="learning.html">Go to Learning Hub →</a></div></div>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  // ── Settings ──
+  function loadSettings() {
+    const uid = currentSession.id;
+    const s = getSettings(uid);
+    document.getElementById('toggleWeather').checked  = s.weather  !== false;
+    document.getElementById('togglePest').checked     = s.pest     !== false;
+    document.getElementById('toggleMarket').checked   = s.market   === true;
+    document.getElementById('toggleLearn').checked    = s.learn    === true;
+    document.getElementById('toggleShowFarm').checked = s.showFarm !== false;
+  }
+
+  function saveSettings() {
+    const uid = currentSession.id;
+    saveSettingsData(uid, {
+      weather:  document.getElementById('toggleWeather').checked,
+      pest:     document.getElementById('togglePest').checked,
+      market:   document.getElementById('toggleMarket').checked,
+      learn:    document.getElementById('toggleLearn').checked,
+      showFarm: document.getElementById('toggleShowFarm').checked,
+    });
+    showToast('Settings saved.');
+  }
+
+  // ═══════════════════════════════════════
+  //  EDIT PROFILE MODAL
+  // ═══════════════════════════════════════
+  function openEditModal() {
+    const u = currentUser;
+    document.getElementById('editFirst').value    = u.firstName || '';
+    document.getElementById('editLast').value     = u.lastName  || '';
+    document.getElementById('editBio').value      = u.bio       || '';
+    document.getElementById('editRegion').value   = u.region    || '';
+    document.getElementById('editFarmType').value = u.farmType  || '';
+    document.getElementById('editFarmSize').value = u.farmSize  || '';
+    document.getElementById('editPhone').value    = u.phone     || '';
+    document.getElementById('editCrops').value    = u.crops     || '';
+    hideEditAlert();
+    document.getElementById('editModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeEditModal() {
+    document.getElementById('editModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function handleModalOverlayClick(e) {
+    if (e.target === document.getElementById('editModal')) closeEditModal();
+  }
+
+  function showEditAlert(msg, type = 'error') {
+    const el = document.getElementById('editAlert');
+    el.textContent = msg;
+    el.style.display = 'block';
+    el.style.background = type === 'error' ? '#fef2f2' : '#f0fdf4';
+    el.style.border = `1px solid ${type === 'error' ? '#fca5a5' : '#86efac'}`;
+    el.style.color = type === 'error' ? '#b91c1c' : '#166534';
+  }
+  function hideEditAlert() {
+    document.getElementById('editAlert').style.display = 'none';
+  }
+
+  function saveProfile() {
+    const first = document.getElementById('editFirst').value.trim();
+    const last  = document.getElementById('editLast').value.trim();
+
+    if (!first || !last) {
+      showEditAlert('First and last name are required.'); return;
+    }
+
+    const users = getUsers();
+    const idx   = users.findIndex(u => u.id === currentSession.id);
+    if (idx === -1) { showEditAlert('User not found.'); return; }
+
+    users[idx] = {
+      ...users[idx],
+      firstName: first,
+      lastName:  last,
+      bio:       document.getElementById('editBio').value.trim(),
+      region:    document.getElementById('editRegion').value,
+      farmType:  document.getElementById('editFarmType').value,
+      farmSize:  document.getElementById('editFarmSize').value.trim(),
+      phone:     document.getElementById('editPhone').value.trim(),
+      crops:     document.getElementById('editCrops').value.trim(),
+      avatar:    (first[0] + last[0]).toUpperCase(),
+    };
+
+    saveUsers(users);
+    currentUser = users[idx];
+
+    closeEditModal();
+    renderBanner();
+    renderSidebar();
+    renderInfoCard();
+    showToast('Profile updated successfully!');
+  }
+
+  // ═══════════════════════════════════════
+  //  DANGER ZONE
+  // ═══════════════════════════════════════
+  function confirmClearData() {
+    if (!confirm('⚠️ This will permanently delete all your listings, pest reports, and learning progress. Your account will remain. Continue?')) return;
+
+    const uid = currentSession.id;
+
+    // Remove user's listings
+    const all = getListings().filter(l => l.userId !== uid);
+    saveListings(all);
+
+    // Remove user's pest reports
+    const allPests = getPestReports().filter(p => p.userId !== uid);
+    localStorage.setItem('agri_pest_reports', JSON.stringify(allPests));
+
+    // Clear progress & settings
+    localStorage.removeItem(`agri_progress_${uid}`);
+    localStorage.removeItem(`agri_settings_${uid}`);
+    localStorage.removeItem(`agri_bookmarks_${uid}`);
+
+    renderStats();
+    renderMyListings();
+    renderMyPestReports();
+    renderMyProgress();
+    document.getElementById('listingsBadge').textContent = getListings().length;
+    showToast('All data cleared.');
+  }
+
+  // ═══════════════════════════════════════
+  //  TABS
+  // ═══════════════════════════════════════
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`tab-${name}`).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ═══════════════════════════════════════
+  //  SIDEBAR / MOBILE
+  // ═══════════════════════════════════════
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('show');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+  }
+
+  // ═══════════════════════════════════════
+  //  LOGOUT
+  // ═══════════════════════════════════════
+  function handleLogout() {
+    if (confirm('Are you sure you want to log out?')) {
+      localStorage.removeItem('agri_session');
+      window.location.href = 'index.html';
+    }
+  }
+
+  // ═══════════════════════════════════════
+  //  UTILS
+  // ═══════════════════════════════════════
+  function timeAgo(iso) {
+    if (!iso) return '';
+    const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (diff < 60)   return 'Just now';
+    if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
+    if (diff < 86400)return `${Math.floor(diff/3600)}h ago`;
+    return `${Math.floor(diff/86400)}d ago`;
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    document.getElementById('toastMsg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── INIT ──
+  init();
+</script>
+</body>
+</html>

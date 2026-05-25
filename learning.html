@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning Hub — Agri-Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:    #1a3c2e;
+      --green-mid:     #2d6a4f;
+      --green-bright:  #52b788;
+      --green-light:   #d8f3dc;
+      --green-pale:    #f0faf4;
+      --amber:         #f4a261;
+      --amber-dark:    #e76f51;
+      --amber-light:   #fff3e8;
+      --sky:           #48cae4;
+      --sky-light:     #e8f8fc;
+      --purple:        #9b72cf;
+      --purple-light:  #f3eeff;
+      --cream:         #fdf8f0;
+      --white:         #ffffff;
+      --gray-50:       #fafaf8;
+      --gray-100:      #f3f2ee;
+      --gray-200:      #e8e5de;
+      --gray-400:      #b8b3a8;
+      --gray-500:      #8a8578;
+      --gray-700:      #4a4740;
+      --text:          #1e1c18;
+      --sidebar-w:     260px;
+      --topbar-h:      72px;
+      --radius:        16px;
+      --radius-sm:     10px;
+      --radius-xs:     7px;
+      --shadow-sm:     0 1px 4px rgba(26,60,46,0.08);
+      --shadow-md:     0 4px 20px rgba(26,60,46,0.10);
+      --shadow-lg:     0 12px 40px rgba(26,60,46,0.14);
+      --transition:    0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-100);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ═══ SIDEBAR ═══ */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--green-deep);
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform var(--transition);
+      overflow: hidden;
+    }
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(82,183,136,0.12) 0%, transparent 70%);
+      bottom: 60px; left: -80px;
+      pointer-events: none;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 28px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green-bright), var(--amber));
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .brand-text { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); }
+    .brand-badge {
+      font-size: 0.62rem; background: rgba(82,183,136,0.2); color: var(--green-bright);
+      padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(82,183,136,0.3); margin-left: 4px;
+    }
+    .sidebar-nav { flex: 1; padding: 20px 14px; overflow-y: auto; }
+    .nav-section-label {
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: rgba(255,255,255,0.28); padding: 14px 10px 8px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 12px; border-radius: var(--radius-sm);
+      color: rgba(255,255,255,0.62); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; margin-bottom: 2px;
+      transition: all var(--transition); position: relative; cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.92); }
+    .nav-item.active { background: rgba(82,183,136,0.18); color: var(--green-bright); }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 3px; background: var(--green-bright); border-radius: 0 4px 4px 0;
+    }
+    .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+    .nav-badge {
+      margin-left: auto; background: var(--amber); color: var(--white);
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 99px; min-width: 20px; text-align: center;
+    }
+    .sidebar-footer { padding: 16px 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .user-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: background var(--transition);
+    }
+    .user-card:hover { background: rgba(255,255,255,0.06); }
+    .user-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--white); flex-shrink: 0;
+    }
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 0.85rem; font-weight: 600; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: 0.73rem; color: rgba(255,255,255,0.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .logout-btn {
+      background: none; border: none; color: rgba(255,255,255,0.35);
+      cursor: pointer; font-size: 1rem; padding: 4px; transition: color var(--transition); flex-shrink: 0;
+    }
+    .logout-btn:hover { color: var(--amber); }
+
+    /* ═══ MAIN ═══ */
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* TOP BAR */
+    .topbar {
+      height: var(--topbar-h); background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-sm);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--gray-700); padding: 6px; }
+    .page-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--gray-500); }
+    .breadcrumb-sep { color: var(--gray-400); }
+    .breadcrumb-current { color: var(--text); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-date { font-size: 0.83rem; color: var(--gray-500); display: flex; align-items: center; gap: 6px; }
+    .notif-btn {
+      position: relative; width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--gray-100); border: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.1rem; transition: background var(--transition);
+    }
+    .notif-btn:hover { background: var(--green-light); }
+    .notif-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: var(--amber-dark); border-radius: 50%; border: 2px solid var(--white); }
+    .topbar-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--white);
+      cursor: pointer; border: 2px solid var(--green-light); transition: border-color var(--transition);
+    }
+    .topbar-avatar:hover { border-color: var(--green-bright); }
+
+    /* ═══ PAGE BODY ═══ */
+    .page-body { padding: 32px; flex: 1; }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.45s ease both;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(82,183,136,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 80%, rgba(244,162,97,0.10) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .header-deco {
+      position: absolute; right: -40px; top: -40px;
+      width: 220px; height: 220px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.07); pointer-events: none;
+    }
+    .header-deco-2 {
+      position: absolute; right: 40px; top: -80px;
+      width: 160px; height: 160px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.05); pointer-events: none;
+    }
+    .header-content { position: relative; z-index: 2; }
+    .header-tag {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5); margin-bottom: 8px;
+    }
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--white); letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .header-title span { color: var(--green-bright); }
+    .header-sub { font-size: 0.9rem; color: rgba(255,255,255,0.6); max-width: 500px; line-height: 1.6; }
+    .header-stats {
+      display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap;
+    }
+    .hstat {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .hstat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--white); font-weight: 700; line-height: 1;
+    }
+    .hstat-label { font-size: 0.73rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.07em; }
+
+    /* Progress bar overall */
+    .progress-wrap {
+      margin-top: 20px; max-width: 360px;
+    }
+    .progress-label-row {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    }
+    .progress-label-text { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+    .progress-pct { font-size: 0.82rem; font-weight: 700; color: var(--green-bright); }
+    .progress-track {
+      height: 6px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--green-bright), #74c69d);
+      border-radius: 99px; transition: width 0.8s ease;
+    }
+
+    /* ═══ FILTER TABS ═══ */
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+      animation: fadeUp 0.45s 0.1s ease both;
+    }
+    .filter-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .ftab {
+      padding: 8px 16px; border-radius: 99px;
+      border: 1.5px solid var(--gray-200); background: var(--white);
+      font-family: 'DM Sans', sans-serif; font-size: 0.83rem; font-weight: 500;
+      color: var(--gray-500); cursor: pointer; transition: all var(--transition);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ftab:hover { border-color: var(--green-bright); color: var(--green-mid); }
+    .ftab.active {
+      background: var(--green-mid); border-color: var(--green-mid);
+      color: var(--white); box-shadow: 0 2px 8px rgba(45,106,79,0.25);
+    }
+    .search-wrap {
+      position: relative; flex: 0 0 260px;
+    }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.95rem; pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 9px 12px 9px 36px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      background: var(--white); color: var(--text);
+      transition: border-color var(--transition); outline: none;
+    }
+    .search-input:focus { border-color: var(--green-bright); }
+
+    /* ═══ MODULE GRID ═══ */
+    .section-label {
+      font-size: 0.73rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--gray-400); margin-bottom: 14px;
+    }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.45s 0.15s ease both;
+    }
+    .module-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: all var(--transition); cursor: pointer;
+      display: flex; flex-direction: column;
+    }
+    .module-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--green-light); }
+    .module-card.done { border-color: var(--green-bright); }
+
+    .module-thumb {
+      height: 110px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .thumb-soil     { background: linear-gradient(135deg, #8B5E3C22, #c68b5422); }
+    .thumb-water    { background: linear-gradient(135deg, #48cae422, #0077a822); }
+    .thumb-pest     { background: linear-gradient(135deg, #e76f5122, #f4a26122); }
+    .thumb-harvest  { background: linear-gradient(135deg, #52b78822, #2d6a4f22); }
+    .thumb-business { background: linear-gradient(135deg, #9b72cf22, #6b48a822); }
+    .thumb-video    { background: linear-gradient(135deg, #ef444422, #f9731622); }
+
+    .module-done-badge {
+      position: absolute; top: 10px; right: 10px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green-mid); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(45,106,79,0.35);
+    }
+    .module-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }
+    .module-tags { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .module-tag {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+      padding: 3px 9px; border-radius: 99px;
+    }
+    .tag-soil     { background: #f3e8dc; color: #8B5E3C; }
+    .tag-water    { background: var(--sky-light); color: #0077a8; }
+    .tag-pest     { background: var(--amber-light); color: var(--amber-dark); }
+    .tag-harvest  { background: var(--green-light); color: var(--green-mid); }
+    .tag-business { background: var(--purple-light); color: var(--purple); }
+    .tag-video    { background: #fef2f2; color: #ef4444; }
+
+    .module-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .module-desc { font-size: 0.83rem; color: var(--gray-500); line-height: 1.55; flex: 1; margin-bottom: 14px; }
+    .module-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid var(--gray-200);
+    }
+    .module-duration { font-size: 0.78rem; color: var(--gray-400); display: flex; align-items: center; gap: 5px; }
+    .module-progress-bar {
+      height: 4px; background: var(--gray-200); border-radius: 99px; overflow: hidden; margin-top: 6px;
+    }
+    .module-progress-fill {
+      height: 100%; border-radius: 99px; transition: width 0.6s ease;
+    }
+    .fill-complete { background: var(--green-bright); }
+    .fill-partial  { background: var(--amber); }
+    .fill-empty    { background: var(--gray-200); }
+
+    .btn-module {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: var(--radius-xs);
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all var(--transition); border: none; text-decoration: none;
+    }
+    .btn-start {
+      background: var(--green-pale); color: var(--green-mid); border: 1.5px solid var(--green-light);
+    }
+    .btn-start:hover { background: var(--green-light); }
+    .btn-done {
+      background: var(--green-light); color: var(--green-mid); border: 1.5px solid var(--green-bright);
+    }
+    .btn-resume {
+      background: var(--amber-light); color: var(--amber-dark); border: 1.5px solid #ffd8b0;
+    }
+    .btn-resume:hover { background: #ffe8cc; }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1/-1; padding: 56px 20px;
+      text-align: center; color: var(--gray-400);
+    }
+    .empty-icon { font-size: 2.8rem; margin-bottom: 12px; }
+    .empty-text { font-size: 0.9rem; line-height: 1.6; }
+
+    /* ═══ MODULE VIEWER MODAL ═══ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(10,20,15,0.6);
+      z-index: 200; display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none;
+      transition: opacity var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal-box {
+      background: var(--white); border-radius: var(--radius);
+      width: 100%; max-width: 700px; max-height: 90vh;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform var(--transition);
+      overflow: hidden;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; border-bottom: 1px solid var(--gray-200); flex-shrink: 0;
+    }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--gray-100); color: var(--gray-500);
+      cursor: pointer; font-size: 0.9rem; transition: all var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: var(--gray-200); color: var(--text); }
+
+    .modal-body { overflow-y: auto; flex: 1; padding: 24px; }
+
+    /* Lesson content */
+    .lesson-intro {
+      background: var(--green-pale); border-radius: var(--radius-sm);
+      padding: 16px 18px; margin-bottom: 22px;
+      border-left: 4px solid var(--green-bright);
+      font-size: 0.9rem; color: var(--gray-700); line-height: 1.65;
+    }
+    .lesson-section { margin-bottom: 24px; }
+    .lesson-section-title {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--green-mid); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .lesson-section-title::after { content: ''; flex: 1; height: 1px; background: var(--green-light); }
+
+    .lesson-step {
+      display: flex; gap: 12px; margin-bottom: 12px;
+    }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--green-mid); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; margin-top: 2px;
+    }
+    .step-num.amber { background: var(--amber); }
+    .step-content { font-size: 0.88rem; color: var(--gray-700); line-height: 1.6; }
+    .step-content strong { color: var(--text); }
+
+    .lesson-tip {
+      background: var(--amber-light); border-radius: var(--radius-xs);
+      padding: 12px 14px; margin-top: 10px;
+      font-size: 0.83rem; color: var(--gray-700); line-height: 1.55;
+      border-left: 3px solid var(--amber);
+    }
+    .lesson-tip strong { color: var(--amber-dark); }
+
+    .video-embed {
+      background: var(--gray-100); border-radius: var(--radius-sm);
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 10px; margin-bottom: 16px;
+      border: 1.5px dashed var(--gray-200); color: var(--gray-400);
+      font-size: 0.85rem; text-align: center;
+    }
+    .video-embed .play-icon { font-size: 2.5rem; }
+
+    .modal-footer {
+      padding: 16px 24px; border-top: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+      background: var(--gray-50);
+    }
+    .btn-complete {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+      color: var(--white); border: none; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      transition: all var(--transition); box-shadow: 0 4px 12px rgba(45,106,79,0.3);
+    }
+    .btn-complete:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(45,106,79,0.35); }
+    .btn-complete.already {
+      background: var(--green-light); color: var(--green-mid);
+      box-shadow: none; cursor: default; transform: none;
+    }
+    .modal-step-info { font-size: 0.82rem; color: var(--gray-400); }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 900px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar { transform: translateX(-260px); width: 260px; }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .hamburger { display: flex; }
+      .page-body { padding: 20px 16px; }
+      .topbar { padding: 0 16px; }
+      .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 99; }
+      .sidebar-overlay.show { display: block; }
+    }
+    @media (max-width: 640px) {
+      .header-title { font-size: 1.5rem; }
+      .page-header { padding: 22px 20px; }
+      .header-stats { gap: 16px; }
+      .search-wrap { flex: 0 0 100%; }
+      .filter-bar { flex-direction: column; align-items: flex-start; }
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 99px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🌱</div>
+    <div>
+      <div class="brand-text">Agri-Connect <span class="brand-badge">Beta</span></div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item" href="dashboard.html">
+      <span class="nav-icon">🏠</span> Dashboard
+    </a>
+    <a class="nav-item" href="marketplace.html">
+      <span class="nav-icon">🛒</span> Marketplace
+      <span class="nav-badge" id="listingsBadge">0</span>
+    </a>
+    <a class="nav-item" href="weather.html">
+      <span class="nav-icon">🌤️</span> Weather
+    </a>
+
+    <div class="nav-section-label">Tools</div>
+    <a class="nav-item" href="pest.html">
+      <span class="nav-icon">🐛</span> Pest & Disease
+    </a>
+    <a class="nav-item active" href="learning.html">
+      <span class="nav-icon">📚</span> Learning Hub
+    </a>
+
+    <div class="nav-section-label">Account</div>
+    <a class="nav-item" href="profile.html">
+      <span class="nav-icon">👤</span> My Profile
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="window.location.href='profile.html'">
+      <div class="user-avatar" id="sidebarAvatar">AC</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole">Farmer</div>
+      </div>
+      <button class="logout-btn" onclick="event.stopPropagation(); handleLogout()" title="Logout">⏻</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="page-breadcrumb">
+        <span>Agri-Connect</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">📚 Learning Hub</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date">📅 <span id="currentDate"></span></div>
+      <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+      <div class="topbar-avatar" id="topbarAvatar" onclick="window.location.href='profile.html'">AC</div>
+    </div>
+  </header>
+
+  <!-- PAGE BODY -->
+  <div class="page-body">
+
+    <!-- Header Banner -->
+    <div class="page-header">
+      <div class="header-deco"></div>
+      <div class="header-deco-2"></div>
+      <div class="header-content">
+        <div class="header-tag">📚 Farmer Education</div>
+        <h1 class="header-title">Learning <span>Hub</span></h1>
+        <p class="header-sub">Master modern farming techniques. Track your progress and grow your knowledge one module at a time.</p>
+        <div class="header-stats">
+          <div class="hstat">
+            <div class="hstat-num" id="hstatTotal">0</div>
+            <div class="hstat-label">Total Modules</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num" id="hstatDone">0</div>
+            <div class="hstat-label">Completed</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num" id="hstatPct">0%</div>
+            <div class="hstat-label">Progress</div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label-row">
+            <span class="progress-label-text">Overall Completion</span>
+            <span class="progress-pct" id="progressPctLabel">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallProgressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="ftab active" onclick="filterModules('all', this)">🌾 All</button>
+        <button class="ftab" onclick="filterModules('soil', this)">🪱 Soil</button>
+        <button class="ftab" onclick="filterModules('water', this)">💧 Irrigation</button>
+        <button class="ftab" onclick="filterModules('pest', this)">🐛 Pest Control</button>
+        <button class="ftab" onclick="filterModules('harvest', this)">🌾 Harvesting</button>
+        <button class="ftab" onclick="filterModules('business', this)">💼 Business</button>
+        <button class="ftab" onclick="filterModules('video', this)">🎬 Videos</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="moduleSearch" placeholder="Search modules…" oninput="filterModules(currentFilter, null)">
+      </div>
+    </div>
+
+    <!-- Modules Grid -->
+    <div class="section-label" id="sectionLabel">All Modules</div>
+    <div class="modules-grid" id="modulesGrid"></div>
+
+  </div><!-- /page-body -->
+</div><!-- /main -->
+
+<!-- ═══ MODULE VIEWER MODAL ═══ -->
+<div class="modal-overlay" id="moduleModal" onclick="closeModuleModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Module Title</h2>
+      <button class="modal-close" onclick="document.getElementById('moduleModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <span class="modal-step-info" id="modalStepInfo"></span>
+      <button class="btn-complete" id="btnComplete" onclick="markComplete()">✅ Mark as Complete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══ localStorage helpers ═══ */
+function getSession()   { try { return JSON.parse(localStorage.getItem('agri_session')); } catch(e) { return null; } }
+function getUser(id)    { try { return (JSON.parse(localStorage.getItem('agri_users')) || []).find(u => u.id === id); } catch(e) { return null; } }
+function getListings()  { try { return JSON.parse(localStorage.getItem('agri_listings')) || []; } catch(e) { return []; } }
+function getProgress(uid) { try { return JSON.parse(localStorage.getItem(`agri_progress_${uid}`)) || {}; } catch(e) { return {}; } }
+function saveProgress(uid, obj) { localStorage.setItem(`agri_progress_${uid}`, JSON.stringify(obj)); }
+
+/* ═══ MODULE DATA ═══ */
+const MODULES = [
+  // SOIL
+  {
+    id: 'soil_01', category: 'soil', emoji: '🪱', thumbCls: 'thumb-soil', tagCls: 'tag-soil', tagLabel: 'Soil',
+    title: 'Understanding Soil Health',
+    desc: 'Learn to assess and improve soil fertility using simple field tests and organic amendments.',
+    duration: '15 min read',
+    intro: 'Healthy soil is the foundation of every productive farm. This module will teach you how to evaluate your soil and take action to improve its structure, nutrients, and biology.',
+    sections: [
+      {
+        title: '🪱 Why Soil Health Matters',
+        steps: [
+          { n: 1, text: '<strong>Soil is alive.</strong> One teaspoon of healthy soil contains more microorganisms than there are people on Earth. These microbes break down organic matter and release nutrients your crops need.' },
+          { n: 2, text: '<strong>Poor soil = poor crops.</strong> Compaction, low organic matter, and wrong pH are the top three causes of low yield in Philippine farms.' },
+          { n: 3, text: '<strong>Good soil holds water.</strong> Improving soil structure reduces irrigation needs by up to 40% during dry months.' },
+        ],
+        tip: '💡 <strong>Quick test:</strong> Squeeze a handful of moist soil. If it crumbles when poked, the structure is good. If it sticks like clay or falls apart like sand, improvement is needed.'
+      },
+      {
+        title: '🧪 How to Test Your Soil',
+        steps: [
+          { n: 1, text: '<strong>pH Test:</strong> Use a cheap pH kit from an agri-supply store. Most crops prefer pH 6.0–7.0. Rice tolerates slightly lower (5.5–6.5).' },
+          { n: 2, text: '<strong>Organic Matter Test:</strong> Compare your soil color to a chart. Dark, rich-smelling soil is high in organic matter — a great sign.' },
+          { n: 3, text: '<strong>Drainage Test:</strong> Dig a 30cm hole, fill with water. If it drains in 1–3 hours, drainage is fine. Longer means poor drainage needing raised beds or deep tillage.' },
+        ],
+        tip: '💡 The Bureau of Soils and Water Management (BSWM) offers subsidized soil testing for farmers in the Philippines. Contact your nearest DA regional office.'
+      },
+      {
+        title: '🌿 Improving Soil Organically',
+        steps: [
+          { n: 1, text: '<strong>Compost:</strong> Apply 2–5 kg of finished compost per square meter each season. It feeds soil microbes and improves both drainage and water retention.' },
+          { n: 2, text: '<strong>Green Manure:</strong> Plant legumes (munggo, paayap, kakawate) and plow them under before they seed. This adds nitrogen equivalent to commercial fertilizer.' },
+          { n: 3, text: '<strong>Mulching:</strong> Cover bare soil with rice straw, dried leaves, or banana trimmings. This suppresses weeds, retains moisture, and adds organic matter as it decomposes.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'soil_02', category: 'soil', emoji: '🌿', thumbCls: 'thumb-soil', tagCls: 'tag-soil', tagLabel: 'Soil',
+    title: 'Composting for Filipino Farmers',
+    desc: 'Turn farm waste into black gold. A complete guide to making hot compost in tropical conditions.',
+    duration: '12 min read',
+    intro: 'Composting is one of the most valuable skills a Filipino farmer can learn. It turns waste — rice straw, kitchen scraps, animal manure — into rich fertilizer at zero cost.',
+    sections: [
+      {
+        title: '♻️ What to Compost',
+        steps: [
+          { n: 1, text: '<strong>Browns (carbon-rich):</strong> Rice straw, dried leaves, corn stalks, cardboard. These provide energy for microbes.' },
+          { n: 2, text: '<strong>Greens (nitrogen-rich):</strong> Kitchen scraps, fresh grass, animal manure, coffee grounds. These feed the microbes directly.' },
+          { n: 3, text: '<strong>Mix ratio:</strong> Aim for 3 parts browns to 1 part greens by volume. Too many greens = smelly pile; too many browns = slow decomposition.' },
+        ],
+        tip: '💡 <strong>Never compost:</strong> meat, fish, oil, diseased plant material, or human waste. These attract pests or spread pathogens.'
+      },
+      {
+        title: '🔥 Building a Hot Compost Pile',
+        steps: [
+          { n: 1, text: 'Layer materials: 15cm of browns, 5cm of greens, thin sprinkle of garden soil or finished compost as inoculant. Repeat layers until pile is 1m high.' },
+          { n: 2, text: 'Keep the pile as moist as a wrung-out sponge. In dry season, water every 2–3 days; in rainy season, cover with plastic to prevent waterlogging.' },
+          { n: 3, text: 'Turn the pile every 5–7 days using a fork or bolo. This aerates it and restarts the heating process. A properly managed pile reaches 55–65°C inside.' },
+          { n: 4, text: 'Compost is ready (usually in 4–6 weeks) when it is dark, crumbly, earthy-smelling, and the original materials are unrecognizable.' },
+        ]
+      }
+    ]
+  },
+  // WATER/IRRIGATION
+  {
+    id: 'water_01', category: 'water', emoji: '💧', thumbCls: 'thumb-water', tagCls: 'tag-water', tagLabel: 'Irrigation',
+    title: 'Efficient Irrigation Techniques',
+    desc: 'Reduce water waste by 40% using simple, low-cost irrigation methods suited for small Philippine farms.',
+    duration: '18 min read',
+    intro: 'Water scarcity is a growing challenge for Philippine farmers. This module covers practical irrigation strategies that save water, reduce costs, and improve crop health.',
+    sections: [
+      {
+        title: '💧 Why Efficient Irrigation Matters',
+        steps: [
+          { n: 1, text: '<strong>Over-watering is as harmful as drought.</strong> Soggy roots develop fungal diseases; wasted water increases cost. Precise irrigation maximizes both yield and savings.' },
+          { n: 2, text: '<strong>El Niño years are becoming more frequent.</strong> Farmers who invest in water-saving techniques can maintain yields even in drought conditions when neighbors lose crops.' },
+        ],
+        tip: '💡 Water your crops when the top 5cm of soil is dry — not on a fixed schedule. Plants tell you when they\'re thirsty through slight leaf curl in the morning.'
+      },
+      {
+        title: '🪣 Low-Cost Drip Irrigation',
+        steps: [
+          { n: 1, text: '<strong>Bottle drip method:</strong> Poke a small hole in the cap of a used plastic bottle. Fill with water and invert into the soil near plant roots. One bottle per plant, refill every 2–3 days.' },
+          { n: 2, text: '<strong>Clay pot (Ollas) irrigation:</strong> Bury unglazed clay pots up to the rim near plant roots. Fill with water. Water seeps slowly through clay, delivering moisture directly to roots.' },
+          { n: 3, text: '<strong>Gravity-fed drip system:</strong> Elevate a water tank (even a 200L drum on a raised platform). Connect PE tubing with drip emitters. No electricity needed; costs ~₱800–2,000 per setup.' },
+        ]
+      },
+      {
+        title: '⏰ When and How to Water',
+        steps: [
+          { n: 1, text: '<strong>Water in the morning (6–9 AM).</strong> This gives leaves time to dry, reducing fungal risk. Evening watering leaves foliage wet overnight, promoting disease.' },
+          { n: 2, text: '<strong>Water deeply, less often.</strong> Deep watering encourages roots to grow downward, making plants more drought-resistant. Shallow frequent watering creates shallow, weak root systems.' },
+          { n: 3, text: '<strong>Mulch before you water.</strong> A 5cm mulch layer reduces water evaporation by up to 70%, cutting irrigation frequency nearly in half during dry season.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'water_02', category: 'water', emoji: '🌧️', thumbCls: 'thumb-water', tagCls: 'tag-water', tagLabel: 'Irrigation',
+    title: 'Rainwater Harvesting on Small Farms',
+    desc: 'Set up a simple rainwater collection system to ensure water supply even during dry spells.',
+    duration: '10 min read',
+    intro: 'The Philippines receives an average of 2,400mm of rainfall per year — yet many farms struggle with water scarcity during dry months. Learn how to capture and store that rain.',
+    sections: [
+      {
+        title: '🏠 Basic Rooftop Collection System',
+        steps: [
+          { n: 1, text: 'Install gutters along roof edges, sloped at least 1cm per meter toward the collection downspout. GI sheet roofs are ideal; avoid asbestos or lead paint surfaces.' },
+          { n: 2, text: 'Add a first-flush diverter: a vertical pipe segment that fills with the first, dirtiest rainfall (carrying dust, bird droppings, debris) and diverts it away before clean water enters your tank.' },
+          { n: 3, text: 'Use 200L food-grade plastic drums or a concrete cistern as your storage tank. Cover tightly to prevent mosquito breeding and algae growth.' },
+        ],
+        tip: '💡 A 50 m² roof during a 25mm rainfall event can collect approximately 1,000 liters of water. One good rain can supply a small vegetable garden for 2 weeks.'
+      }
+    ]
+  },
+  // PEST CONTROL
+  {
+    id: 'pest_01', category: 'pest', emoji: '🌿', thumbCls: 'thumb-pest', tagCls: 'tag-pest', tagLabel: 'Pest Control',
+    title: 'Integrated Pest Management (IPM)',
+    desc: 'The science-backed approach to controlling pests with minimal chemicals — protecting your farm and the environment.',
+    duration: '20 min read',
+    intro: 'Integrated Pest Management (IPM) is an ecosystem-based approach that focuses on long-term prevention of pests through a combination of techniques. It\'s endorsed by the DA and proven to increase farmer income by reducing chemical costs.',
+    sections: [
+      {
+        title: '🔍 Step 1 — Monitor Before You Spray',
+        steps: [
+          { n: 1, text: '<strong>Walk your field at least twice a week,</strong> ideally in the early morning when pests are most active. Look under leaves, at stem bases, and around crop edges first — pest populations typically start there.' },
+          { n: 2, text: '<strong>Count, don\'t guess.</strong> IPM uses "economic thresholds" — the pest population level at which damage begins to exceed the cost of intervention. For rice: treat BPH only when you see more than 10 bugs per hill, not before.' },
+          { n: 3, text: '<strong>Use sticky traps</strong> (yellow for whiteflies/aphids, blue for thrips) as early warning systems. Place 1 trap per 50 m² at crop canopy height.' },
+        ],
+        tip: '💡 Keep a simple field diary. Record date, crop growth stage, pest observed, and pest count. This helps you predict outbreaks the following season.'
+      },
+      {
+        title: '🛡️ Step 2 — Cultural Controls (Free!)',
+        steps: [
+          { n: 1, text: '<strong>Crop rotation:</strong> Never plant the same crop family consecutively in the same bed. This breaks pest and disease cycles that are specific to one plant family.' },
+          { n: 2, text: '<strong>Resistant varieties:</strong> Use DA-recommended varieties bred for local pest resistance. These require fewer inputs and give stable yields even in outbreak years.' },
+          { n: 3, text: '<strong>Sanitation:</strong> Remove and destroy (burn or deep-bury) infected plant material immediately. Do not compost diseased plants — it can spread pathogens.' },
+          { n: 4, text: '<strong>Timing:</strong> Adjust planting dates to avoid peak pest seasons. In Central Luzon, late rice planting (after Sep 15) avoids the worst of the BPH migration period.' },
+        ]
+      },
+      {
+        title: '🌸 Step 3 — Biological Controls',
+        steps: [
+          { n: 1, text: '<strong>Encourage natural enemies.</strong> Spiders, ladybugs, parasitic wasps, and damselflies are your free pest control team. Avoid broad-spectrum insecticides that kill them.' },
+          { n: 2, text: '<strong>Plant refugia/habitat strips.</strong> Leave rows of flowering plants (marigold, sweet basil, cosmos) at field edges to house beneficial insects year-round.' },
+          { n: 3, text: '<strong>Use Trichogramma cards</strong> (available from DA field offices) — tiny parasitic wasps that attack corn borer and rice stem borer eggs. Apply 1 card per 2,500 m² at egg-laying season.' },
+        ],
+        tip: '💡 One healthy spider population in a rice paddy can consume more than 2 million insects per hectare per season. Protect your spiders by avoiding unnecessary spraying!'
+      }
+    ]
+  },
+  {
+    id: 'pest_02', category: 'pest', emoji: '🌱', thumbCls: 'thumb-pest', tagCls: 'tag-pest', tagLabel: 'Pest Control',
+    title: 'Making Natural Pesticides at Home',
+    desc: 'Brew effective, safe pesticides from common plants: garlic, neem, chili, and kakawate.',
+    duration: '14 min read',
+    intro: 'Many common plants in the Philippines contain natural compounds that repel or kill pests. These homemade sprays are safe for humans, cheap to make, and gentle on beneficial insects.',
+    sections: [
+      {
+        title: '🧄 Garlic-Chili Spray (General Repellent)',
+        steps: [
+          { n: 1, text: 'Blend 2 whole garlic heads and 10 hot chili peppers with 1 cup of water. Strain through cloth. Dilute 1 cup concentrate in 1 gallon of water.' },
+          { n: 2, text: 'Add a few drops of liquid soap (the soap helps the spray stick to leaves). Transfer to a sprayer.' },
+          { n: 3, text: 'Spray in the early morning or late afternoon. Effective against aphids, whiteflies, caterpillars, and fungus gnats. Reapply after rain.' },
+        ],
+        tip: '💡 Test on a small patch first — some plants (especially seedlings) can be sensitive to strong concentrations. Dilute more if you notice leaf burn.'
+      },
+      {
+        title: '🌿 Kakawate (Gliricidia) Leaf Spray',
+        steps: [
+          { n: 1, text: 'Gather 1 kg of fresh kakawate leaves. Boil in 5 liters of water for 30 minutes. Let cool completely, then strain.' },
+          { n: 2, text: 'Use undiluted for heavy infestations, or dilute 1:1 with water for routine prevention. Spray on and under leaves.' },
+          { n: 3, text: 'Effective against caterpillars, leaf miners, and some beetles. The leaves contain rotenone and other natural insecticidal compounds.' },
+        ]
+      }
+    ]
+  },
+  // HARVESTING
+  {
+    id: 'harvest_01', category: 'harvest', emoji: '🌾', thumbCls: 'thumb-harvest', tagCls: 'tag-harvest', tagLabel: 'Harvesting',
+    title: 'Reducing Post-Harvest Losses',
+    desc: 'Filipino farmers lose 15–30% of harvest after picking. Learn how to cut these losses and keep more income.',
+    duration: '16 min read',
+    intro: 'Post-harvest losses (PHL) in the Philippines average 15–30% for rice and vegetables, and up to 40% for some perishables. Most losses are preventable with proper handling, storage, and processing techniques.',
+    sections: [
+      {
+        title: '⏰ Harvest at the Right Time',
+        steps: [
+          { n: 1, text: '<strong>Rice:</strong> Harvest when 80–85% of grains are golden yellow (approximately 30 days after 50% flowering). Too early = immature grains; too late = grain shattering and sprouting.' },
+          { n: 2, text: '<strong>Vegetables:</strong> Harvest in the early morning when temperatures are cool. Field heat causes rapid deterioration — vegetables harvested at 9AM last significantly longer than those at 2PM.' },
+          { n: 3, text: '<strong>Fruits:</strong> Learn maturity indices specific to each crop. Mango: skin turns from dark green to light green/yellow. Banana: angularity of fingers softens to roundness.' },
+        ],
+        tip: '💡 A thermometer is a cheap, high-value tool. Every 10°C rise in storage temperature roughly doubles the rate of quality deterioration in fresh produce.'
+      },
+      {
+        title: '📦 Proper Handling & Packaging',
+        steps: [
+          { n: 1, text: '<strong>Avoid mechanical damage.</strong> Bruised produce rots 3–5× faster. Use padded containers, minimize drops, and don\'t pile heavy crops (like squash) on top of soft ones (like tomatoes).' },
+          { n: 2, text: '<strong>Sort immediately after harvest.</strong> Remove damaged, diseased, or over-ripe produce before it contaminates the healthy batch.' },
+          { n: 3, text: '<strong>Use appropriate containers:</strong> Ventilated crates for most vegetables; sealed bags for leafy greens (to maintain humidity); clean sacks for grains.' },
+        ]
+      },
+      {
+        title: '🏚️ Simple On-Farm Storage',
+        steps: [
+          { n: 1, text: '<strong>Cool and dry:</strong> Most harvested crops last longest at 10–15°C with 85–90% relative humidity. Even a shaded, well-ventilated bamboo storage shed significantly outperforms direct sunlight.' },
+          { n: 2, text: '<strong>Elevated storage:</strong> Always keep stored produce off the floor on pallets or bamboo platforms. Floor moisture and pests are primary spoilage causes.' },
+          { n: 3, text: '<strong>GrainPro bags:</strong> For rice and corn, airtight GrainPro super bags prevent insect damage without chemicals. One bag costs ~₱300 and lasts 5+ years.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'harvest_02', category: 'harvest', emoji: '🥬', thumbCls: 'thumb-harvest', tagCls: 'tag-harvest', tagLabel: 'Harvesting',
+    title: 'Vegetable Grading & Market Standards',
+    desc: 'Understand how produce grading works and how to meet supermarket, wet market, and export standards.',
+    duration: '11 min read',
+    intro: 'Grading your produce doesn\'t just improve its appearance — it directly increases your income. Grade A vegetables sell for 20–60% more than ungraded produce in the same market.',
+    sections: [
+      {
+        title: '📊 Common Grading Standards',
+        steps: [
+          { n: 1, text: '<strong>Grade A (Premium):</strong> Uniform size, no blemishes, free from disease or pest damage. Sold to supermarkets, restaurants, institutional buyers. Highest price.' },
+          { n: 2, text: '<strong>Grade B (Commercial):</strong> Minor size variation or superficial marks acceptable. Sold at wet markets and direct to consumers. Good volume price.' },
+          { n: 3, text: '<strong>Grade C (Utility):</strong> Significant blemishes, odd sizes, minor damage. Sold to processors, food manufacturers, or for immediate local consumption. Lowest price but minimal waste.' },
+        ],
+        tip: '💡 Sorting takes time but pays back. Farmers who grade consistently report 30–50% increase in net income per unit weight even after accounting for labor costs.'
+      }
+    ]
+  },
+  // BUSINESS
+  {
+    id: 'biz_01', category: 'business', emoji: '💼', thumbCls: 'thumb-business', tagCls: 'tag-business', tagLabel: 'Business',
+    title: 'Farm Financial Record Keeping',
+    desc: 'Track your income, costs, and profit with a simple farm ledger — even without accounting experience.',
+    duration: '13 min read',
+    intro: 'Most Filipino smallholder farmers don\'t keep financial records — and as a result, many don\'t know if they\'re actually profiting. This module teaches a simple system that takes less than 10 minutes per day.',
+    sections: [
+      {
+        title: '📒 The Simple Farm Ledger',
+        steps: [
+          { n: 1, text: '<strong>Record every peso in and out.</strong> Use a simple notebook or a free mobile app. Date, amount, description, category. That\'s all you need to start.' },
+          { n: 2, text: '<strong>Separate farm money from personal money.</strong> Keep a separate wallet or envelope for farm cash. Mixing them is the #1 reason farmers can\'t account for their profit.' },
+          { n: 3, text: '<strong>Track by crop season/cycle.</strong> Instead of monthly bookkeeping, record all costs (seeds, fertilizer, labor, irrigation) and income per crop cycle. This tells you your actual profit per cycle.' },
+        ],
+        tip: '💡 Don\'t forget to include your own labor as a cost. If you spend 20 days working on a crop, calculate the opportunity cost (what you could have earned working elsewhere). This reveals the true profitability of your farm activities.'
+      },
+      {
+        title: '📈 Understanding Break-Even and Profit',
+        steps: [
+          { n: 1, text: '<strong>Break-even price:</strong> Total cost ÷ Total quantity produced = minimum selling price to avoid loss. Know this number before harvest, not after.' },
+          { n: 2, text: '<strong>Calculate return on investment (ROI):</strong> (Net Profit ÷ Total Cost) × 100. A healthy farm ROI is 30–60% per cycle. Below 20% warrants review of your input costs.' },
+          { n: 3, text: '<strong>Use records to negotiate:</strong> When applying for loans or grants, farm records prove your income and creditworthiness. Banks and GFIs look for at least 2 seasons of records.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'biz_02', category: 'business', emoji: '🤝', thumbCls: 'thumb-business', tagCls: 'tag-business', tagLabel: 'Business',
+    title: 'Direct Marketing: Selling Without a Middleman',
+    desc: 'Reach buyers directly through community markets, social media, and school/restaurant supply contracts.',
+    duration: '15 min read',
+    intro: 'Traditional farm-to-market chains reduce farmer income by 40–60% as middlemen take their share at every step. Direct marketing lets you capture more of your product\'s value.',
+    sections: [
+      {
+        title: '📱 Using Social Media to Sell',
+        steps: [
+          { n: 1, text: '<strong>Facebook Marketplace</strong> is the most effective platform for selling farm products in the Philippines. Create a business page, post clear photos, and list with price, location, and minimum order.' },
+          { n: 2, text: 'Post short videos of your farm and produce. Authenticity builds trust. Buyers who see a real farmer tend to pay premium prices and become loyal repeat customers.' },
+          { n: 3, text: 'Join local Facebook groups (e.g., "Palengke ng Maynila", city/municipality buy-and-sell groups). Post weekly when harvest is ready. Use consistent branding (farm name, logo).' },
+        ],
+        tip: '💡 A simple GCash account is essential. Buyers who can pay digitally are more likely to commit to orders. Set up GCash and link it to your business page.'
+      },
+      {
+        title: '🏫 Institutional Buyers (Schools, Hospitals, Restaurants)',
+        steps: [
+          { n: 1, text: 'The national government\'s <strong>School-based Feeding Program (SFP)</strong> and <strong>KADIWA</strong> program prioritize local farmer suppliers. Register your farm with your DA regional office to qualify.' },
+          { n: 2, text: 'Approach restaurants and cafeterias directly during their slow morning hours. Bring samples. They prefer local suppliers for freshness and cost — you just need to be consistent.' },
+          { n: 3, text: 'Institutional buyers need reliability over time. Form a small group with 2–3 neighboring farmers to pool supply and guarantee consistent volume that one farm alone might not always meet.' },
+        ]
+      }
+    ]
+  },
+  // VIDEOS
+  {
+    id: 'vid_01', category: 'video', emoji: '🎬', thumbCls: 'thumb-video', tagCls: 'tag-video', tagLabel: 'Video',
+    title: 'Organic Fertilizer Production (Video)',
+    desc: 'Step-by-step visual guide to making your own organic fertilizer from farm waste. Pinoy farming method.',
+    duration: '22 min video',
+    intro: 'This video lesson walks you through the complete process of making organic fertilizer (vermicompost and bokashi) using materials found on any Filipino farm. Watch and learn at your own pace.',
+    sections: [
+      {
+        title: '🎥 Video Lesson Overview',
+        steps: [
+          { n: 1, text: '<strong>Part 1 (0:00–8:00):</strong> Introduction to organic fertilizer types — vermicompost, bokashi, and compost tea. When to use each and expected results.' },
+          { n: 2, text: '<strong>Part 2 (8:00–16:00):</strong> Setting up a vermicompost bin using ipil-ipil boxes and African night crawlers (available from DA centers for ~₱200/kg).' },
+          { n: 3, text: '<strong>Part 3 (16:00–22:00):</strong> Bokashi fermentation method using rice bran, molasses, and EM (Effective Microorganisms). Produces fertilizer in just 10–14 days.' },
+        ],
+        tip: '💡 After watching, visit the nearest DA Agricultural Training Institute (ATI) for hands-on training and free starter materials.'
+      }
+    ],
+    isVideo: true
+  },
+  {
+    id: 'vid_02', category: 'video', emoji: '🌱', thumbCls: 'thumb-video', tagCls: 'tag-video', tagLabel: 'Video',
+    title: 'Modern Rice Farming Techniques (Video)',
+    desc: 'DA-endorsed practices for increasing rice yield: SRI method, alternate wetting-drying, and proper spacing.',
+    duration: '18 min video',
+    intro: 'This video lesson covers the System of Rice Intensification (SRI) and other modern methods used by top-performing Filipino rice farmers to achieve 6–8 tons per hectare.',
+    sections: [
+      {
+        title: '🎥 Video Lesson Overview',
+        steps: [
+          { n: 1, text: '<strong>Module 1:</strong> System of Rice Intensification (SRI) — transplanting single seedlings vs. clumps, wider spacing, and controlled irrigation. Proven to increase yield by 20–50%.' },
+          { n: 2, text: '<strong>Module 2:</strong> Alternate Wetting and Drying (AWD) — a IRRI-developed irrigation method that reduces water use by 30% while maintaining yield.' },
+          { n: 3, text: '<strong>Module 3:</strong> Leaf Color Chart (LCC) — a free DA tool to determine exactly when and how much nitrogen fertilizer to apply, avoiding over-fertilization.' },
+        ]
+      }
+    ],
+    isVideo: true
+  }
+];
+
+/* ═══ STATE ═══ */
+let currentFilter = 'all';
+let currentModuleId = null;
+
+/* ═══ INIT ═══ */
+function init() {
+  authGuard();
+  loadUser();
+  setDate();
+  loadBadge();
+  renderModules();
+  updateStats();
+}
+
+function authGuard() {
+  const sess = getSession();
+  if (!sess) { window.location.href = 'index.html'; }
+}
+
+function setDate() {
+  const now = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  const el = document.getElementById('currentDate');
+  if (el) el.textContent = now.toLocaleDateString('en-PH', opts);
+}
+
+function loadBadge() {
+  const listings = getListings();
+  const el = document.getElementById('listingsBadge');
+  if (el) el.textContent = listings.length;
+}
+
+function loadUser() {
+  const sess = getSession();
+  if (!sess) return;
+  const user = getUser(sess.id);
+  if (!user) return;
+  const initials = user.avatar || (user.firstName[0] + user.lastName[0]).toUpperCase();
+  const fullName = `${user.firstName} ${user.lastName}`;
+  document.getElementById('sidebarAvatar').textContent = initials;
+  document.getElementById('sidebarName').textContent = fullName;
+  document.getElementById('sidebarRole').textContent = user.farmType || 'Farmer';
+  document.getElementById('topbarAvatar').textContent = initials;
+}
+
+function updateStats() {
+  const sess = getSession();
+  if (!sess) return;
+  const progress = getProgress(sess.id);
+  const total = MODULES.length;
+  const done = MODULES.filter(m => progress[m.id] === true).length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('hstatTotal').textContent = total;
+  document.getElementById('hstatDone').textContent  = done;
+  document.getElementById('hstatPct').textContent   = pct + '%';
+  document.getElementById('progressPctLabel').textContent = pct + '%';
+  document.getElementById('overallProgressBar').style.width = pct + '%';
+}
+
+/* ═══ FILTER & RENDER ═══ */
+function filterModules(cat, btn) {
+  currentFilter = cat;
+  if (btn) {
+    document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderModules();
+}
+
+function renderModules() {
+  const sess = getSession();
+  const progress = sess ? getProgress(sess.id) : {};
+  const query = document.getElementById('moduleSearch').value.toLowerCase();
+
+  const labels = {
+    all:'All Modules', soil:'🪱 Soil Health', water:'💧 Irrigation',
+    pest:'🐛 Pest Control', harvest:'🌾 Harvesting', business:'💼 Business', video:'🎬 Video Lessons'
+  };
+  document.getElementById('sectionLabel').textContent = labels[currentFilter] || 'Modules';
+
+  let filtered = MODULES.filter(m => {
+    const matchCat = currentFilter === 'all' || m.category === currentFilter;
+    const matchQ   = !query || m.title.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query) || m.tagLabel.toLowerCase().includes(query);
+    return matchCat && matchQ;
+  });
+
+  const grid = document.getElementById('modulesGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">No modules found for your search.<br>Try a different filter or keyword.</div></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(m => {
+    const isDone = progress[m.id] === true;
+    const fillCls = isDone ? 'fill-complete' : 'fill-empty';
+    const fillW   = isDone ? '100' : '0';
+    const btnCls  = isDone ? 'btn-done' : 'btn-start';
+    const btnTxt  = isDone ? '✅ Completed' : (m.isVideo ? '▶ Watch' : '→ Start');
+
+    return `
+      <div class="module-card${isDone ? ' done' : ''}" onclick="openModule('${m.id}')">
+        <div class="module-thumb ${m.thumbCls}">
+          ${m.emoji}
+          ${isDone ? '<div class="module-done-badge">✓</div>' : ''}
+        </div>
+        <div class="module-body">
+          <div class="module-tags">
+            <span class="module-tag ${m.tagCls}">${m.tagLabel}</span>
+            ${m.isVideo ? '<span class="module-tag tag-video">🎬 Video</span>' : ''}
+          </div>
+          <div class="module-title">${m.title}</div>
+          <div class="module-desc">${m.desc}</div>
+          <div class="module-meta">
+            <div>
+              <div class="module-duration">⏱ ${m.duration}</div>
+              <div class="module-progress-bar" style="width:120px;margin-top:6px;">
+                <div class="module-progress-fill ${fillCls}" style="width:${fillW}%"></div>
+              </div>
+            </div>
+            <button class="btn-module ${btnCls}" onclick="event.stopPropagation(); openModule('${m.id}')">${btnTxt}</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ═══ MODULE VIEWER ═══ */
+function openModule(id) {
+  const m = MODULES.find(x => x.id === id);
+  if (!m) return;
+  currentModuleId = id;
+
+  const sess = getSession();
+  const progress = sess ? getProgress(sess.id) : {};
+  const isDone = progress[id] === true;
+
+  document.getElementById('modalTitle').textContent = m.title;
+  document.getElementById('modalStepInfo').textContent = `⏱ ${m.duration} · ${m.tagLabel}`;
+
+  const btnComplete = document.getElementById('btnComplete');
+  if (isDone) {
+    btnComplete.textContent = '✅ Already Completed';
+    btnComplete.className = 'btn-complete already';
+  } else {
+    btnComplete.textContent = '✅ Mark as Complete';
+    btnComplete.className = 'btn-complete';
+  }
+
+  let bodyHTML = `<div class="lesson-intro">${m.intro}</div>`;
+
+  if (m.isVideo) {
+    bodyHTML += `
+      <div class="video-embed">
+        <div class="play-icon">▶️</div>
+        <div><strong>${m.title}</strong></div>
+        <div style="font-size:0.78rem;color:var(--gray-400);margin-top:4px;">Video Player Placeholder · ${m.duration}</div>
+        <div style="font-size:0.75rem;color:var(--gray-400);">(In production, embed YouTube/Vimeo iframe here)</div>
+      </div>`;
+  }
+
+  m.sections.forEach(sec => {
+    bodyHTML += `<div class="lesson-section">`;
+    bodyHTML += `<div class="lesson-section-title">${sec.title}</div>`;
+    sec.steps.forEach(step => {
+      bodyHTML += `
+        <div class="lesson-step">
+          <div class="step-num">${step.n}</div>
+          <div class="step-content">${step.text}</div>
+        </div>`;
+    });
+    if (sec.tip) {
+      bodyHTML += `<div class="lesson-tip">${sec.tip}</div>`;
+    }
+    bodyHTML += `</div>`;
+  });
+
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+  document.getElementById('moduleModal').classList.add('open');
+  document.getElementById('modalBody').scrollTop = 0;
+}
+
+function closeModuleModal(e) {
+  if (e.target === document.getElementById('moduleModal')) {
+    document.getElementById('moduleModal').classList.remove('open');
+  }
+}
+
+function markComplete() {
+  const sess = getSession();
+  if (!sess || !currentModuleId) return;
+  const progress = getProgress(sess.id);
+  if (progress[currentModuleId]) return; // Already done
+
+  progress[currentModuleId] = true;
+  saveProgress(sess.id, progress);
+
+  // Update button
+  const btn = document.getElementById('btnComplete');
+  btn.textContent = '✅ Already Completed';
+  btn.className = 'btn-complete already';
+
+  // Re-render grid + stats in background
+  renderModules();
+  updateStats();
+}
+
+/* ═══ SIDEBAR / LOGOUT ═══ */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+function handleLogout() {
+  if (confirm('Are you sure you want to log out?')) {
+    localStorage.removeItem('agri_session');
+    window.location.href = 'index.html';
+  }
+}
+
+init();
+</script>
+</body>
+</html>

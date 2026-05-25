@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marketplace — Agri-Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:    #1a3c2e;
+      --green-mid:     #2d6a4f;
+      --green-bright:  #52b788;
+      --green-light:   #d8f3dc;
+      --green-pale:    #f0faf4;
+      --amber:         #f4a261;
+      --amber-dark:    #e76f51;
+      --amber-light:   #fff3e8;
+      --cream:         #fdf8f0;
+      --white:         #ffffff;
+      --gray-50:       #fafaf8;
+      --gray-100:      #f3f2ee;
+      --gray-200:      #e8e5de;
+      --gray-400:      #b8b3a8;
+      --gray-500:      #8a8578;
+      --gray-700:      #4a4740;
+      --text:          #1e1c18;
+      --sidebar-w:     260px;
+      --topbar-h:      72px;
+      --radius:        16px;
+      --radius-sm:     10px;
+      --radius-xs:     7px;
+      --shadow-sm:     0 1px 4px rgba(26,60,46,0.08);
+      --shadow-md:     0 4px 20px rgba(26,60,46,0.10);
+      --shadow-lg:     0 16px 48px rgba(26,60,46,0.18);
+      --transition:    0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-100);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ═══ SIDEBAR (shared) ═══ */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--green-deep);
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform var(--transition);
+      overflow: hidden;
+    }
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(82,183,136,0.12) 0%, transparent 70%);
+      bottom: 60px; left: -80px;
+      pointer-events: none;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 28px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green-bright), var(--amber));
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .brand-text { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); }
+    .brand-badge {
+      font-size: 0.62rem; background: rgba(82,183,136,0.2); color: var(--green-bright);
+      padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(82,183,136,0.3); margin-left: 4px;
+    }
+    .sidebar-nav { flex: 1; padding: 20px 14px; overflow-y: auto; }
+    .nav-section-label {
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: rgba(255,255,255,0.28); padding: 14px 10px 8px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+      border-radius: var(--radius-sm); color: rgba(255,255,255,0.62); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; margin-bottom: 2px;
+      transition: all var(--transition); position: relative; cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.92); }
+    .nav-item.active { background: rgba(82,183,136,0.18); color: var(--green-bright); }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 3px; background: var(--green-bright); border-radius: 0 4px 4px 0;
+    }
+    .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+    .nav-badge {
+      margin-left: auto; background: var(--amber); color: var(--white);
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+    }
+    .sidebar-footer { padding: 16px 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .user-card {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border-radius: var(--radius-sm); cursor: pointer; transition: background var(--transition);
+    }
+    .user-card:hover { background: rgba(255,255,255,0.06); }
+    .user-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--white); flex-shrink: 0;
+    }
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 0.85rem; font-weight: 600; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: 0.73rem; color: rgba(255,255,255,0.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .logout-btn {
+      background: none; border: none; color: rgba(255,255,255,0.35);
+      cursor: pointer; font-size: 1rem; padding: 4px; transition: color var(--transition); flex-shrink: 0;
+    }
+    .logout-btn:hover { color: var(--amber); }
+
+    /* ═══ MAIN ═══ */
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    .topbar {
+      height: var(--topbar-h); background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-sm);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--gray-700); padding: 6px; }
+    .page-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--gray-500); }
+    .breadcrumb-sep { color: var(--gray-400); }
+    .breadcrumb-current { color: var(--text); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; color: var(--white);
+      cursor: pointer; border: 2px solid var(--green-light);
+    }
+
+    /* ═══ PAGE BODY ═══ */
+    .page-body { padding: 32px; flex: 1; }
+
+    /* ── Page Header ── */
+    .page-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 26px; flex-wrap: wrap; gap: 16px;
+      animation: fadeUp 0.4s ease both;
+    }
+    .page-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .page-sub   { font-size: 0.88rem; color: var(--gray-500); }
+
+    .btn-post {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 22px; background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+      color: var(--white); border: none; border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(45,106,79,0.30);
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .btn-post:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(45,106,79,0.35); }
+
+    /* ── Tabs ── */
+    .market-tabs {
+      display: flex; gap: 4px; background: var(--white);
+      border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+      padding: 4px; width: fit-content; margin-bottom: 22px;
+      animation: fadeUp 0.4s ease 0.05s both;
+    }
+    .mtab {
+      padding: 8px 20px; border: none; background: transparent;
+      border-radius: 7px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500; color: var(--gray-500);
+      cursor: pointer; transition: all var(--transition); white-space: nowrap;
+    }
+    .mtab.active { background: var(--green-mid); color: var(--white); box-shadow: 0 2px 8px rgba(45,106,79,0.25); }
+
+    /* ── Search & Filter Bar ── */
+    .filter-bar {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 24px; animation: fadeUp 0.4s ease 0.1s both;
+    }
+    .search-wrap {
+      flex: 1; min-width: 220px; position: relative;
+    }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1rem; color: var(--gray-400); pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 11px 14px 11px 42px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+      background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input:focus { border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(82,183,136,0.12); }
+    .search-input::placeholder { color: var(--gray-400); }
+
+    .filter-select {
+      padding: 11px 36px 11px 14px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--text);
+      background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8578' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+      appearance: none; outline: none; cursor: pointer;
+      transition: border-color 0.2s; white-space: nowrap;
+    }
+    .filter-select:focus { border-color: var(--green-bright); }
+
+    /* ── Stats strip ── */
+    .market-stats {
+      display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+      animation: fadeUp 0.4s ease 0.12s both;
+    }
+    .mstat {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm); padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mstat-icon { font-size: 1.2rem; }
+    .mstat-val  { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .mstat-lbl  { font-size: 0.75rem; color: var(--gray-500); margin-left: 2px; }
+
+    /* ── Grid ── */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    /* ── Listing Card ── */
+    .listing-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      display: flex; flex-direction: column;
+      animation: fadeUp 0.45s ease both;
+      cursor: pointer;
+    }
+    .listing-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--green-light); }
+
+    .listing-thumb {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .listing-category-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--gray-200);
+      font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 3px 10px; border-radius: 99px;
+      color: var(--gray-700);
+    }
+
+    .listing-mine-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--green-mid);
+      font-size: 0.68rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px;
+      color: var(--white);
+    }
+
+    .listing-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
+    .listing-name { font-weight: 700; font-size: 0.98rem; color: var(--text); margin-bottom: 4px; }
+    .listing-desc { font-size: 0.8rem; color: var(--gray-500); line-height: 1.5; margin-bottom: 12px; flex: 1; }
+
+    .listing-meta {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.75rem; color: var(--gray-500); margin-bottom: 12px;
+    }
+    .listing-meta-item { display: flex; align-items: center; gap: 3px; }
+
+    .listing-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--gray-100);
+    }
+    .listing-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--green-mid); }
+    .listing-price-unit { font-size: 0.73rem; color: var(--gray-400); font-family: 'DM Sans', sans-serif; }
+
+    .btn-contact {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: var(--radius-xs);
+      background: var(--green-pale); border: 1px solid var(--green-light);
+      color: var(--green-mid); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all var(--transition); font-family: 'DM Sans', sans-serif;
+    }
+    .btn-contact:hover { background: var(--green-light); }
+
+    .btn-delete {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: var(--radius-xs);
+      background: #fff5f5; border: 1px solid #fecaca;
+      color: #dc2626; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all var(--transition); font-family: 'DM Sans', sans-serif;
+    }
+    .btn-delete:hover { background: #fee2e2; }
+
+    /* ── Empty State ── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center; padding: 64px 20px;
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+    }
+    .empty-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .empty-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text); margin-bottom: 8px; }
+    .empty-text  { font-size: 0.88rem; color: var(--gray-500); line-height: 1.6; }
+
+    /* ═══ MODAL ═══ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26,60,46,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 100%; max-width: 560px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+    .modal-overlay.open .modal { transform: none; }
+
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 28px 0;
+    }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text); }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--gray-100); border: none;
+      font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray-500); transition: all var(--transition);
+    }
+    .modal-close:hover { background: #fee2e2; color: #dc2626; }
+
+    .modal-body { padding: 20px 28px 28px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .input-group { margin-bottom: 16px; }
+    .input-label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--gray-700); margin-bottom: 6px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+      background: var(--white); outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(82,183,136,0.12);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--gray-400); }
+    .form-select { appearance: none; cursor: pointer; }
+    .form-textarea { resize: vertical; min-height: 80px; }
+
+    .price-wrap { position: relative; }
+    .price-prefix {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-weight: 700; color: var(--gray-500); pointer-events: none;
+    }
+    .form-input.price-input { padding-left: 30px; }
+
+    .modal-alert {
+      padding: 10px 14px; border-radius: var(--radius-xs);
+      font-size: 0.84rem; margin-bottom: 14px; display: none;
+    }
+    .modal-alert.error   { background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; display: block; }
+    .modal-alert.success { background: #f0fdf4; border: 1px solid #86efac; color: #166534; display: block; }
+
+    .btn-submit {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+      color: var(--white); border: none; border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.96rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(45,106,79,0.28);
+      transition: all var(--transition); margin-top: 4px;
+    }
+    .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── Detail Modal ── */
+    .detail-header-img {
+      height: 160px; background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .detail-price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--green-mid); font-weight: 700; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .detail-item { background: var(--gray-100); border-radius: var(--radius-xs); padding: 12px 14px; }
+    .detail-item-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-500); margin-bottom: 3px; }
+    .detail-item-val   { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+
+    .contact-box {
+      background: var(--green-pale); border: 1px solid var(--green-light);
+      border-radius: var(--radius-sm); padding: 16px 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .contact-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--green-mid); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0;
+    }
+    .contact-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .contact-info { font-size: 0.82rem; color: var(--gray-500); margin-top: 2px; }
+
+    /* Category color map */
+    .thumb-veg    { background: #ecfdf5; }
+    .thumb-grain  { background: #fefce8; }
+    .thumb-fruit  { background: #fff7ed; }
+    .thumb-live   { background: #fef3c7; }
+    .thumb-poultry{ background: #fff1f2; }
+    .thumb-aqua   { background: #eff6ff; }
+    .thumb-tools  { background: #f8fafc; }
+    .thumb-seeds  { background: #f0fdf4; }
+    .thumb-other  { background: var(--gray-100); }
+
+    /* Animations */
+    @keyframes fadeUp  { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar { transform: translateX(-260px); width: 260px; }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .hamburger { display: flex; }
+      .page-body { padding: 20px 16px; }
+      .topbar { padding: 0 16px; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.5rem; }
+      .filter-bar { gap: 8px; }
+      .modal-body { padding: 16px 18px 22px; }
+      .modal-header { padding: 18px 18px 0; }
+    }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 99px; }
+
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45); z-index: 99;
+    }
+    .sidebar-overlay.show { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🌱</div>
+    <div><div class="brand-text">Agri-Connect <span class="brand-badge">Beta</span></div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item" href="dashboard.html"><span class="nav-icon">🏠</span> Dashboard</a>
+    <a class="nav-item active" href="marketplace.html"><span class="nav-icon">🛒</span> Marketplace</a>
+    <a class="nav-item" href="weather.html"><span class="nav-icon">🌤️</span> Weather</a>
+    <div class="nav-section-label">Tools</div>
+    <a class="nav-item" href="pest.html"><span class="nav-icon">🐛</span> Pest & Disease</a>
+    <a class="nav-item" href="learning.html"><span class="nav-icon">📚</span> Learning Hub</a>
+    <div class="nav-section-label">Account</div>
+    <a class="nav-item" href="profile.html"><span class="nav-icon">👤</span> My Profile</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="window.location.href='profile.html'">
+      <div class="user-avatar" id="sidebarAvatar">AC</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole">Farmer</div>
+      </div>
+      <button class="logout-btn" onclick="event.stopPropagation(); handleLogout()" title="Logout">⏻</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="page-breadcrumb">
+        <span>Agri-Connect</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Marketplace</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-avatar" id="topbarAvatar" onclick="window.location.href='profile.html'">AC</div>
+    </div>
+  </header>
+
+  <div class="page-body">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">🛒 Marketplace</h1>
+        <p class="page-sub">Buy and sell farm products directly with fellow farmers across the Philippines.</p>
+      </div>
+      <button class="btn-post" onclick="openPostModal()">＋ Post a Product</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="market-tabs">
+      <button class="mtab active" onclick="switchTab('all', this)">All Listings</button>
+      <button class="mtab" onclick="switchTab('mine', this)">My Listings</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="market-stats">
+      <div class="mstat"><span class="mstat-icon">📦</span><span class="mstat-val" id="totalListings">0</span><span class="mstat-lbl">Total Listings</span></div>
+      <div class="mstat"><span class="mstat-icon">👤</span><span class="mstat-val" id="myListings">0</span><span class="mstat-lbl">My Listings</span></div>
+      <div class="mstat"><span class="mstat-icon">🏷️</span><span class="mstat-val" id="categoryCount">0</span><span class="mstat-lbl">Categories</span></div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search products, sellers, locations..." oninput="renderListings()">
+      </div>
+      <select class="filter-select" id="categoryFilter" onchange="renderListings()">
+        <option value="">All Categories</option>
+        <option>Vegetables</option>
+        <option>Grains</option>
+        <option>Fruits</option>
+        <option>Livestock</option>
+        <option>Poultry</option>
+        <option>Aquaculture</option>
+        <option>Tools</option>
+        <option>Seeds</option>
+        <option>Others</option>
+      </select>
+      <select class="filter-select" id="sortFilter" onchange="renderListings()">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <!-- Listings Grid -->
+    <div class="listings-grid" id="listingsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ POST MODAL ═══ -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">📦 Post a Product</h2>
+      <button class="modal-close" onclick="closePostModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-alert" id="postAlert"></div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label class="input-label">Product Name *</label>
+          <input type="text" class="form-input" id="postName" placeholder="e.g. Fresh Tomatoes">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Category *</label>
+          <select class="form-select" id="postCategory">
+            <option value="">Select category</option>
+            <option>Vegetables</option>
+            <option>Grains</option>
+            <option>Fruits</option>
+            <option>Livestock</option>
+            <option>Poultry</option>
+            <option>Aquaculture</option>
+            <option>Tools</option>
+            <option>Seeds</option>
+            <option>Others</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label class="input-label">Price (₱) *</label>
+          <div class="price-wrap">
+            <span class="price-prefix">₱</span>
+            <input type="number" class="form-input price-input" id="postPrice" placeholder="0.00" min="0">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Unit *</label>
+          <select class="form-select" id="postUnit">
+            <option value="">Select unit</option>
+            <option>per kg</option>
+            <option>per sack</option>
+            <option>per piece</option>
+            <option>per bundle</option>
+            <option>per liter</option>
+            <option>per dozen</option>
+            <option>per tray</option>
+            <option>per head</option>
+            <option>per crate</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label class="input-label">Quantity Available</label>
+          <input type="text" class="form-input" id="postQty" placeholder="e.g. 100 kg">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Location *</label>
+          <input type="text" class="form-input" id="postLocation" placeholder="e.g. Batangas City">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Contact Number *</label>
+        <input type="text" class="form-input" id="postContact" placeholder="e.g. 09xx-xxx-xxxx">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Description</label>
+        <textarea class="form-textarea" id="postDesc" placeholder="Describe your product — freshness, harvest date, variety, etc."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="submitListing()">🌾 Post Listing</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DETAIL MODAL ═══ -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div id="detailModalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ── Auth guard ── */
+(function() {
+  if (!localStorage.getItem('agri_session')) window.location.href = 'index.html';
+})();
+
+const CATEGORY_EMOJI = {
+  'Vegetables':'🥦','Grains':'🌾','Fruits':'🍊','Livestock':'🐄',
+  'Poultry':'🐔','Aquaculture':'🐟','Tools':'🔧','Seeds':'🌱','Others':'📦'
+};
+const CATEGORY_THUMB = {
+  'Vegetables':'thumb-veg','Grains':'thumb-grain','Fruits':'thumb-fruit',
+  'Livestock':'thumb-live','Poultry':'thumb-poultry','Aquaculture':'thumb-aqua',
+  'Tools':'thumb-tools','Seeds':'thumb-seeds','Others':'thumb-other'
+};
+
+/* ── Helpers ── */
+function getSession()   { return JSON.parse(localStorage.getItem('agri_session') || 'null'); }
+function getUser(id)    { return (JSON.parse(localStorage.getItem('agri_users')||'[]')).find(u=>u.id===id)||null; }
+function getListings()  { return JSON.parse(localStorage.getItem('agri_listings') || '[]'); }
+function saveListings(l){ localStorage.setItem('agri_listings', JSON.stringify(l)); }
+function timeAgo(iso)   {
+  const d = Math.floor((Date.now()-new Date(iso).getTime())/1000);
+  if (d<60) return 'just now';
+  if (d<3600) return Math.floor(d/60)+'m ago';
+  if (d<86400) return Math.floor(d/3600)+'h ago';
+  return Math.floor(d/86400)+'d ago';
+}
+
+let currentTab = 'all';
+
+/* ── Load user ── */
+function loadUser() {
+  const sess = getSession(); if (!sess) return;
+  const user = getUser(sess.id); if (!user) return;
+  const init = user.avatar || (user.firstName[0]+user.lastName[0]).toUpperCase();
+  document.getElementById('sidebarAvatar').textContent = init;
+  document.getElementById('sidebarName').textContent   = `${user.firstName} ${user.lastName}`;
+  document.getElementById('sidebarRole').textContent   = user.farmType || 'Farmer';
+  document.getElementById('topbarAvatar').textContent  = init;
+}
+
+/* ── Render listings ── */
+function renderListings() {
+  const sess     = getSession();
+  const search   = document.getElementById('searchInput').value.trim().toLowerCase();
+  const category = document.getElementById('categoryFilter').value;
+  const sort     = document.getElementById('sortFilter').value;
+
+  let listings = getListings();
+
+  // Tab filter
+  if (currentTab === 'mine') {
+    listings = listings.filter(l => l.userId === sess.id);
+  }
+
+  // Search
+  if (search) {
+    listings = listings.filter(l =>
+      l.name.toLowerCase().includes(search) ||
+      l.description.toLowerCase().includes(search) ||
+      l.sellerName.toLowerCase().includes(search) ||
+      l.location.toLowerCase().includes(search) ||
+      l.category.toLowerCase().includes(search)
+    );
+  }
+
+  // Category
+  if (category) listings = listings.filter(l => l.category === category);
+
+  // Sort
+  if (sort === 'newest')     listings.sort((a,b) => new Date(b.createdAt)-new Date(a.createdAt));
+  if (sort === 'oldest')     listings.sort((a,b) => new Date(a.createdAt)-new Date(b.createdAt));
+  if (sort === 'price-asc')  listings.sort((a,b) => a.price - b.price);
+  if (sort === 'price-desc') listings.sort((a,b) => b.price - a.price);
+
+  // Stats
+  const all = getListings();
+  document.getElementById('totalListings').textContent = all.length;
+  document.getElementById('myListings').textContent    = all.filter(l=>l.userId===sess.id).length;
+  document.getElementById('categoryCount').textContent = [...new Set(all.map(l=>l.category))].length;
+
+  const grid = document.getElementById('listingsGrid');
+
+  if (listings.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🌾</div>
+        <div class="empty-title">${currentTab==='mine' ? "You haven't posted anything yet" : 'No listings found'}</div>
+        <div class="empty-text">${currentTab==='mine'
+          ? 'Start selling your farm produce by clicking "Post a Product" above.'
+          : 'Try adjusting your search or filters, or be the first to post!'
+        }</div>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = listings.map((l, i) => {
+    const isOwner  = l.userId === sess.id;
+    const emoji    = CATEGORY_EMOJI[l.category] || '📦';
+    const thumbCls = CATEGORY_THUMB[l.category] || 'thumb-other';
+    return `
+      <div class="listing-card" style="animation-delay:${i*0.04}s" onclick="openDetail('${l.id}')">
+        <div class="listing-thumb ${thumbCls}">
+          ${emoji}
+          <span class="listing-category-badge">${l.category}</span>
+          ${isOwner ? '<span class="listing-mine-badge">Mine</span>' : ''}
+        </div>
+        <div class="listing-body">
+          <div class="listing-name">${l.name}</div>
+          <div class="listing-desc">${l.description || 'No description provided.'}</div>
+          <div class="listing-meta">
+            <span class="listing-meta-item">📍 ${l.location}</span>
+            <span class="listing-meta-item">⏱ ${timeAgo(l.createdAt)}</span>
+            ${l.quantity ? `<span class="listing-meta-item">📦 ${l.quantity}</span>` : ''}
+          </div>
+          <div class="listing-footer">
+            <div>
+              <div class="listing-price">₱${Number(l.price).toLocaleString()}</div>
+              <div class="listing-price-unit">${l.unit}</div>
+            </div>
+            <div style="display:flex;gap:6px;" onclick="event.stopPropagation()">
+              ${isOwner
+                ? `<button class="btn-delete" onclick="deleteListing('${l.id}')">🗑 Delete</button>`
+                : `<button class="btn-contact" onclick="openDetail('${l.id}')">📞 Contact</button>`
+              }
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ── Tab switch ── */
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.mtab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderListings();
+}
+
+/* ── Post Modal ── */
+function openPostModal() {
+  document.getElementById('postModal').classList.add('open');
+  document.getElementById('postAlert').className = 'modal-alert';
+  ['postName','postPrice','postQty','postLocation','postContact','postDesc'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  ['postCategory','postUnit'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+}
+function closePostModal() {
+  document.getElementById('postModal').classList.remove('open');
+}
+
+/* ── Submit Listing ── */
+function submitListing() {
+  const name     = document.getElementById('postName').value.trim();
+  const category = document.getElementById('postCategory').value;
+  const price    = document.getElementById('postPrice').value;
+  const unit     = document.getElementById('postUnit').value;
+  const qty      = document.getElementById('postQty').value.trim();
+  const location = document.getElementById('postLocation').value.trim();
+  const contact  = document.getElementById('postContact').value.trim();
+  const desc     = document.getElementById('postDesc').value.trim();
+  const alertEl  = document.getElementById('postAlert');
+
+  if (!name || !category || !price || !unit || !location || !contact) {
+    alertEl.textContent = 'Please fill in all required fields.';
+    alertEl.className = 'modal-alert error'; return;
+  }
+  if (isNaN(price) || Number(price) <= 0) {
+    alertEl.textContent = 'Please enter a valid price.';
+    alertEl.className = 'modal-alert error'; return;
+  }
+
+  const sess = getSession();
+  const user = getUser(sess.id);
+
+  const listing = {
+    id: 'lst_' + Date.now(),
+    userId: sess.id,
+    sellerName: `${user.firstName} ${user.lastName}`,
+    sellerContact: contact,
+    sellerRegion: user.region || '',
+    name, category, price: Number(price), unit,
+    quantity: qty, location, description: desc,
+    createdAt: new Date().toISOString()
+  };
+
+  const listings = getListings();
+  listings.push(listing);
+  saveListings(listings);
+
+  alertEl.textContent = '✅ Listing posted successfully!';
+  alertEl.className = 'modal-alert success';
+  setTimeout(() => { closePostModal(); renderListings(); }, 1000);
+}
+
+/* ── Delete Listing ── */
+function deleteListing(id) {
+  if (!confirm('Are you sure you want to delete this listing?')) return;
+  const filtered = getListings().filter(l => l.id !== id);
+  saveListings(filtered);
+  renderListings();
+}
+
+/* ── Detail Modal ── */
+function openDetail(id) {
+  const listing = getListings().find(l => l.id === id);
+  if (!listing) return;
+  const sess    = getSession();
+  const isOwner = listing.userId === sess.id;
+  const emoji   = CATEGORY_EMOJI[listing.category] || '📦';
+  const thumbCls= CATEGORY_THUMB[listing.category] || 'thumb-other';
+  const initials= listing.sellerName.split(' ').map(n=>n[0]).join('').toUpperCase();
+
+  document.getElementById('detailModalContent').innerHTML = `
+    <div class="detail-header-img ${thumbCls}" style="border-radius:var(--radius) var(--radius) 0 0;">${emoji}</div>
+    <div class="modal-header" style="margin-top:0; padding-top:20px;">
+      <h2 class="modal-title">${listing.name}</h2>
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="modal-body" style="padding-top:12px;">
+      <div style="margin-bottom:14px;">
+        <span style="background:var(--green-light);color:var(--green-mid);font-size:0.75rem;font-weight:700;padding:3px 12px;border-radius:99px;">${listing.category}</span>
+        <span style="font-size:0.78rem;color:var(--gray-400);margin-left:10px;">Posted ${timeAgo(listing.createdAt)}</span>
+      </div>
+      <div class="detail-price">₱${Number(listing.price).toLocaleString()} <span style="font-size:0.95rem;color:var(--gray-500);font-family:'DM Sans',sans-serif;">${listing.unit}</span></div>
+      ${listing.description ? `<p style="font-size:0.88rem;color:var(--gray-500);margin-top:10px;line-height:1.6;">${listing.description}</p>` : ''}
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-item-label">📍 Location</div><div class="detail-item-val">${listing.location}</div></div>
+        <div class="detail-item"><div class="detail-item-label">📦 Quantity</div><div class="detail-item-val">${listing.quantity || 'Not specified'}</div></div>
+        <div class="detail-item"><div class="detail-item-label">🏷️ Category</div><div class="detail-item-val">${listing.category}</div></div>
+        <div class="detail-item"><div class="detail-item-label">📅 Posted</div><div class="detail-item-val">${new Date(listing.createdAt).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})}</div></div>
+      </div>
+      <p style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--gray-500);margin-bottom:10px;">Seller Information</p>
+      <div class="contact-box">
+        <div class="contact-avatar">${initials}</div>
+        <div>
+          <div class="contact-name">${listing.sellerName}</div>
+          <div class="contact-info">📞 ${listing.sellerContact}${listing.sellerRegion ? ' · 📍 ' + listing.sellerRegion : ''}</div>
+        </div>
+      </div>
+      ${isOwner ? `
+        <button class="btn-delete" style="width:100%;justify-content:center;margin-top:14px;padding:11px;"
+          onclick="deleteListing('${listing.id}'); closeDetailModal();">🗑 Delete My Listing</button>
+      ` : ''}
+    </div>`;
+  document.getElementById('detailModal').classList.add('open');
+}
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('open');
+}
+
+/* ── Close modals on overlay click ── */
+document.getElementById('postModal').addEventListener('click', function(e) {
+  if (e.target === this) closePostModal();
+});
+document.getElementById('detailModal').addEventListener('click', function(e) {
+  if (e.target === this) closeDetailModal();
+});
+
+/* ── Sidebar ── */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+/* ── Logout ── */
+function handleLogout() {
+  if (confirm('Are you sure you want to log out?')) {
+    localStorage.removeItem('agri_session');
+    window.location.href = 'index.html';
+  }
+}
+
+/* ── Seed demo listings if none exist ── */
+function seedDemoListings() {
+  if (getListings().length > 0) return;
+  const demos = [
+    { id:'demo1', userId:'demo', sellerName:'Maria Santos', sellerContact:'09171234567', sellerRegion:'Region III – Central Luzon',
+      name:'Fresh Pechay', category:'Vegetables', price:35, unit:'per kg', quantity:'50 kg',
+      location:'San Fernando, Pampanga', description:'Freshly harvested pechay, no pesticides. Direct from farm.', createdAt: new Date(Date.now()-3600000).toISOString() },
+    { id:'demo2', userId:'demo', sellerName:'Jose Reyes', sellerContact:'09281234567', sellerRegion:'Region II – Cagayan Valley',
+      name:'Imported Corn Seeds', category:'Seeds', price:280, unit:'per kg', quantity:'20 kg',
+      location:'Tuguegarao, Cagayan', description:'High-yield hybrid corn seeds. OPV variety, 90-day harvest cycle.', createdAt: new Date(Date.now()-7200000).toISOString() },
+    { id:'demo3', userId:'demo', sellerName:'Luz Dela Cruz', sellerContact:'09391234567', sellerRegion:'Region XI – Davao',
+      name:'Cavendish Banana', category:'Fruits', price:18, unit:'per kg', quantity:'200 kg',
+      location:'Davao City', description:'Export quality Cavendish bananas, Grade A. Bulk orders welcome.', createdAt: new Date(Date.now()-10800000).toISOString() },
+    { id:'demo4', userId:'demo', sellerName:'Ben Aguilar', sellerContact:'09501234567', sellerRegion:'Region VI – Western Visayas',
+      name:'Native Chicken', category:'Poultry', price:320, unit:'per head', quantity:'30 heads',
+      location:'Iloilo City', description:'Free-range native chicken, 4–5 months old. Raised without growth hormones.', createdAt: new Date(Date.now()-14400000).toISOString() },
+    { id:'demo5', userId:'demo', sellerName:'Ana Flores', sellerContact:'09611234567', sellerRegion:'Region V – Bicol',
+      name:'NFA Rice – Malagkit', category:'Grains', price:52, unit:'per kg', quantity:'10 sacks',
+      location:'Legazpi City, Albay', description:'Premium malagkit rice, freshly milled. Ideal for kakanin and desserts.', createdAt: new Date(Date.now()-18000000).toISOString() },
+    { id:'demo6', userId:'demo', sellerName:'Ricky Soriano', sellerContact:'09721234567', sellerRegion:'Region I – Ilocos',
+      name:'Hand Tractor (2nd Hand)', category:'Tools', price:45000, unit:'per piece', quantity:'1 unit',
+      location:'Laoag City, Ilocos Norte', description:'Working condition, barely used. 7HP diesel engine. Negotiable for serious buyers.', createdAt: new Date(Date.now()-86400000).toISOString() },
+  ];
+  saveListings(demos);
+}
+
+/* ── Init ── */
+loadUser();
+seedDemoListings();
+renderListings();
+</script>
+</body>
+</html>

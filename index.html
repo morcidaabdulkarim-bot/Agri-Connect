@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agri-Connect — Farm Smarter, Grow Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #1a3c2e;
+      --green-mid:    #2d6a4f;
+      --green-bright: #52b788;
+      --green-light:  #b7e4c7;
+      --amber:        #f4a261;
+      --amber-dark:   #e76f51;
+      --cream:        #fdf8f0;
+      --white:        #ffffff;
+      --gray-100:     #f5f5f0;
+      --gray-300:     #d4cfc5;
+      --gray-500:     #8a8578;
+      --gray-700:     #4a4740;
+      --text:         #1e1c18;
+      --shadow-sm:    0 2px 8px rgba(26,60,46,0.10);
+      --shadow-md:    0 8px 32px rgba(26,60,46,0.15);
+      --shadow-lg:    0 24px 64px rgba(26,60,46,0.20);
+      --radius:       16px;
+      --radius-sm:    10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── SPLIT LAYOUT ─── */
+    .auth-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* LEFT HERO PANEL */
+    .hero-panel {
+      background: var(--green-deep);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(82,183,136,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(244,162,97,0.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Decorative circles */
+    .hero-panel::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(82,183,136,0.12);
+      bottom: -200px; right: -200px;
+      pointer-events: none;
+    }
+
+    .deco-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(82,183,136,0.08);
+      pointer-events: none;
+    }
+    .deco-ring-1 { width: 400px; height: 400px; bottom: -100px; right: -100px; }
+    .deco-ring-2 { width: 260px; height: 260px; bottom: 20px; right: 60px; }
+    .deco-ring-3 { width: 120px; height: 120px; top: 120px; right: 40px; border-color: rgba(244,162,97,0.15); }
+
+    .hero-brand {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+
+    .brand-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--green-bright), var(--amber));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline span {
+      color: var(--green-bright);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 380px;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Feature pills */
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+    }
+
+    .pill-icon { font-size: 1rem; }
+
+    /* RIGHT FORM PANEL */
+    .form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      background: var(--cream);
+      position: relative;
+    }
+
+    .form-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(82,183,136,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Tabs */
+    .auth-tabs {
+      display: flex;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-300);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-500);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--green-mid);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(45,106,79,0.30);
+    }
+
+    /* Form title */
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .form-subtitle {
+      font-size: 0.88rem;
+      color: var(--gray-500);
+      margin-bottom: 28px;
+    }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: var(--gray-500);
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--green-bright);
+      box-shadow: 0 0 0 3px rgba(82,183,136,0.15);
+    }
+
+    .form-input::placeholder { color: var(--gray-300); }
+
+    select.form-input { appearance: none; cursor: pointer; }
+
+    /* Row */
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Submit btn */
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(45,106,79,0.30);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(45,106,79,0.35);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--gray-300);
+      font-size: 0.8rem;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1;
+      height: 1px; background: var(--gray-300);
+    }
+
+    /* Alert */
+    .alert {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .alert.error  { background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; }
+    .alert.success{ background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    .alert.show   { display: block; }
+
+    /* Form sections toggle */
+    .form-section { display: none; }
+    .form-section.active { display: block; }
+
+    /* Guest demo link */
+    .demo-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--gray-500);
+    }
+    .demo-link a {
+      color: var(--green-mid);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .demo-link a:hover { text-decoration: underline; }
+
+    /* Password toggle */
+    .pw-toggle {
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      cursor: pointer; font-size: 1rem;
+      color: var(--gray-500);
+      padding: 0;
+    }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+    .form-container { animation: slideUp 0.5s ease both; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .hero-panel { padding: 36px; min-height: 300px; }
+      .hero-headline { font-size: 2rem; }
+      .hero-stats { display: none; }
+      .form-panel { padding: 36px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .input-row { grid-template-columns: 1fr; }
+      .hero-panel { padding: 28px 20px; }
+      .hero-pills { display: none; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- ── LEFT HERO ── -->
+  <div class="hero-panel">
+    <div class="deco-ring deco-ring-1"></div>
+    <div class="deco-ring deco-ring-2"></div>
+    <div class="deco-ring deco-ring-3"></div>
+
+    <div class="hero-brand">
+      <div class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <span class="brand-name">Agri-Connect</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Farm <span>Smarter.</span><br>
+        Grow <span>Together.</span>
+      </h1>
+
+      <p class="hero-sub">
+        The all-in-one digital platform connecting Filipino farmers to markets, real-time weather, pest control knowledge, and a growing learning community.
+      </p>
+
+      <div class="hero-pills">
+        <div class="pill"><span class="pill-icon">🛒</span> Marketplace</div>
+        <div class="pill"><span class="pill-icon">🌤️</span> Weather Advisory</div>
+        <div class="pill"><span class="pill-icon">🐛</span> Pest & Disease</div>
+        <div class="pill"><span class="pill-icon">📚</span> Learning Hub</div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">2,400+</span>
+        <span class="stat-label">Farmers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">180+</span>
+        <span class="stat-label">Listings Today</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">17</span>
+        <span class="stat-label">Regions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT FORM ── -->
+  <div class="form-panel">
+    <div class="form-container">
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Alert Box -->
+      <div class="alert" id="authAlert"></div>
+
+      <!-- ── LOGIN FORM ── -->
+      <div class="form-section active" id="loginSection">
+        <h2 class="form-title">Welcome back</h2>
+        <p class="form-subtitle">Sign in to your Agri-Connect account</p>
+
+        <div class="input-group">
+          <label class="input-label">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password">
+            <button class="pw-toggle" onclick="togglePw('loginPassword', this)" type="button">👁️</button>
+          </div>
+        </div>
+
+        <button class="btn-submit" onclick="handleLogin()">Sign In to Dashboard →</button>
+
+        <div class="demo-link">
+          No account yet?
+          <a onclick="switchTab('signup')">Create one free</a>
+        </div>
+      </div>
+
+      <!-- ── SIGNUP FORM ── -->
+      <div class="form-section" id="signupSection">
+        <h2 class="form-title">Join Agri-Connect</h2>
+        <p class="form-subtitle">Create your free farmer account today</p>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">First Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" class="form-input" id="signupFirst" placeholder="Juan">
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Last Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" class="form-input" id="signupLast" placeholder="dela Cruz">
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" class="form-input" id="signupEmail" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Region</label>
+            <div class="input-wrap">
+              <span class="input-icon">📍</span>
+              <select class="form-input" id="signupRegion">
+                <option value="">Select region</option>
+                <option>Region I – Ilocos</option>
+                <option>Region II – Cagayan Valley</option>
+                <option>Region III – Central Luzon</option>
+                <option>Region IV-A – CALABARZON</option>
+                <option>Region V – Bicol</option>
+                <option>Region VI – Western Visayas</option>
+                <option>Region VII – Central Visayas</option>
+                <option>Region VIII – Eastern Visayas</option>
+                <option>Region IX – Zamboanga</option>
+                <option>Region X – Northern Mindanao</option>
+                <option>Region XI – Davao</option>
+                <option>Region XII – SOCCSKSARGEN</option>
+                <option>CAR</option>
+                <option>NCR</option>
+                <option>BARMM</option>
+                <option>MIMAROPA</option>
+                <option>Caraga</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Farm Type</label>
+            <div class="input-wrap">
+              <span class="input-icon">🌾</span>
+              <select class="form-input" id="signupFarmType">
+                <option value="">Select type</option>
+                <option>Rice Farm</option>
+                <option>Vegetable Farm</option>
+                <option>Fruit Orchard</option>
+                <option>Livestock</option>
+                <option>Poultry</option>
+                <option>Aquaculture</option>
+                <option>Mixed Farming</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="signupPassword" placeholder="Min. 6 characters">
+            <button class="pw-toggle" onclick="togglePw('signupPassword', this)" type="button">👁️</button>
+          </div>
+        </div>
+
+        <button class="btn-submit" onclick="handleSignup()">Create My Account →</button>
+
+        <div class="demo-link">
+          Already have an account?
+          <a onclick="switchTab('login')">Sign in</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── Auth guard: redirect if already logged in ──
+  (function() {
+    const sess = localStorage.getItem('agri_session');
+    if (sess) {
+      window.location.href = 'dashboard.html';
+    }
+  })();
+
+  // ── Tab switching ──
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'signup' && i === 1));
+    });
+    document.getElementById('loginSection').classList.toggle('active', tab === 'login');
+    document.getElementById('signupSection').classList.toggle('active', tab === 'signup');
+    hideAlert();
+  }
+
+  // ── Alert helper ──
+  function showAlert(msg, type = 'error') {
+    const el = document.getElementById('authAlert');
+    el.textContent = msg;
+    el.className = `alert ${type} show`;
+  }
+  function hideAlert() {
+    const el = document.getElementById('authAlert');
+    el.className = 'alert';
+  }
+
+  // ── Password toggle ──
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    if (inp.type === 'password') {
+      inp.type = 'text'; btn.textContent = '🙈';
+    } else {
+      inp.type = 'password'; btn.textContent = '👁️';
+    }
+  }
+
+  // ── LOGIN ──
+  function handleLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass  = document.getElementById('loginPassword').value;
+
+    if (!email || !pass) { showAlert('Please fill in all fields.'); return; }
+
+    const users = JSON.parse(localStorage.getItem('agri_users') || '[]');
+    const user  = users.find(u => u.email === email && u.password === pass);
+
+    if (!user) {
+      showAlert('Invalid email or password. Please try again.');
+      return;
+    }
+
+    // Create session
+    localStorage.setItem('agri_session', JSON.stringify({ id: user.id, email: user.email }));
+    showAlert('Login successful! Redirecting...', 'success');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+  }
+
+  // ── SIGNUP ──
+  function handleSignup() {
+    const first    = document.getElementById('signupFirst').value.trim();
+    const last     = document.getElementById('signupLast').value.trim();
+    const email    = document.getElementById('signupEmail').value.trim();
+    const region   = document.getElementById('signupRegion').value;
+    const farmType = document.getElementById('signupFarmType').value;
+    const pass     = document.getElementById('signupPassword').value;
+
+    if (!first || !last || !email || !region || !farmType || !pass) {
+      showAlert('Please fill in all fields.'); return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAlert('Please enter a valid email address.'); return;
+    }
+    if (pass.length < 6) {
+      showAlert('Password must be at least 6 characters.'); return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('agri_users') || '[]');
+    if (users.find(u => u.email === email)) {
+      showAlert('An account with this email already exists.'); return;
+    }
+
+    const newUser = {
+      id:        'usr_' + Date.now(),
+      firstName: first,
+      lastName:  last,
+      email,
+      password:  pass,
+      region,
+      farmType,
+      farmSize:  '',
+      crops:     '',
+      bio:       '',
+      joinDate:  new Date().toISOString(),
+      avatar:    (first[0] + last[0]).toUpperCase()
+    };
+
+    users.push(newUser);
+    localStorage.setItem('agri_users', JSON.stringify(users));
+
+    // Seed empty data for the user
+    const uid = newUser.id;
+    if (!localStorage.getItem(`agri_progress_${uid}`))    localStorage.setItem(`agri_progress_${uid}`, JSON.stringify({}));
+    if (!localStorage.getItem(`agri_bookmarks_${uid}`))   localStorage.setItem(`agri_bookmarks_${uid}`, JSON.stringify([]));
+    if (!localStorage.getItem('agri_listings'))           localStorage.setItem('agri_listings', JSON.stringify([]));
+    if (!localStorage.getItem('agri_pest_reports'))       localStorage.setItem('agri_pest_reports', JSON.stringify([]));
+
+    // Auto login
+    localStorage.setItem('agri_session', JSON.stringify({ id: uid, email }));
+    showAlert('Account created! Redirecting to dashboard...', 'success');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+  }
+
+  // ── Enter key submit ──
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const loginActive = document.getElementById('loginSection').classList.contains('active');
+      if (loginActive) handleLogin(); else handleSignup();
+    }
+  });
+</script>
+
+</body>
+</html>

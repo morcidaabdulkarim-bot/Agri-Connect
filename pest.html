@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pest & Disease — Agri-Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:    #1a3c2e;
+      --green-mid:     #2d6a4f;
+      --green-bright:  #52b788;
+      --green-light:   #d8f3dc;
+      --green-pale:    #f0faf4;
+      --amber:         #f4a261;
+      --amber-dark:    #e76f51;
+      --amber-light:   #fff3e8;
+      --red:           #ef4444;
+      --red-light:     #fef2f2;
+      --sky:           #48cae4;
+      --sky-light:     #e8f8fc;
+      --cream:         #fdf8f0;
+      --white:         #ffffff;
+      --gray-50:       #fafaf8;
+      --gray-100:      #f3f2ee;
+      --gray-200:      #e8e5de;
+      --gray-400:      #b8b3a8;
+      --gray-500:      #8a8578;
+      --gray-700:      #4a4740;
+      --text:          #1e1c18;
+      --sidebar-w:     260px;
+      --topbar-h:      72px;
+      --radius:        16px;
+      --radius-sm:     10px;
+      --radius-xs:     7px;
+      --shadow-sm:     0 1px 4px rgba(26,60,46,0.08);
+      --shadow-md:     0 4px 20px rgba(26,60,46,0.10);
+      --shadow-lg:     0 12px 40px rgba(26,60,46,0.14);
+      --transition:    0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-100);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ═══ SIDEBAR ═══ */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--green-deep);
+      position: fixed;
+      top: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform var(--transition);
+      overflow: hidden;
+    }
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(82,183,136,0.12) 0%, transparent 70%);
+      bottom: 60px; left: -80px;
+      pointer-events: none;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 28px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green-bright), var(--amber));
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .brand-text { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); }
+    .brand-badge {
+      font-size: 0.62rem; background: rgba(82,183,136,0.2); color: var(--green-bright);
+      padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(82,183,136,0.3); margin-left: 4px;
+    }
+    .sidebar-nav { flex: 1; padding: 20px 14px; overflow-y: auto; }
+    .nav-section-label {
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: rgba(255,255,255,0.28); padding: 14px 10px 8px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 12px; border-radius: var(--radius-sm);
+      color: rgba(255,255,255,0.62); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; margin-bottom: 2px;
+      transition: all var(--transition); position: relative; cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.92); }
+    .nav-item.active { background: rgba(82,183,136,0.18); color: var(--green-bright); }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 3px; background: var(--green-bright); border-radius: 0 4px 4px 0;
+    }
+    .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+    .nav-badge {
+      margin-left: auto; background: var(--amber); color: var(--white);
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 99px; min-width: 20px; text-align: center;
+    }
+    .sidebar-footer { padding: 16px 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .user-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: background var(--transition);
+    }
+    .user-card:hover { background: rgba(255,255,255,0.06); }
+    .user-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--white); flex-shrink: 0;
+    }
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 0.85rem; font-weight: 600; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: 0.73rem; color: rgba(255,255,255,0.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .logout-btn {
+      background: none; border: none; color: rgba(255,255,255,0.35);
+      cursor: pointer; font-size: 1rem; padding: 4px; transition: color var(--transition); flex-shrink: 0;
+    }
+    .logout-btn:hover { color: var(--amber); }
+
+    /* ═══ MAIN ═══ */
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* TOP BAR */
+    .topbar {
+      height: var(--topbar-h); background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-sm);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--gray-700); padding: 6px; }
+    .page-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--gray-500); }
+    .breadcrumb-sep { color: var(--gray-400); }
+    .breadcrumb-current { color: var(--text); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-date { font-size: 0.83rem; color: var(--gray-500); display: flex; align-items: center; gap: 6px; }
+    .notif-btn {
+      position: relative; width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--gray-100); border: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.1rem; transition: background var(--transition);
+    }
+    .notif-btn:hover { background: var(--green-light); }
+    .notif-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: var(--amber-dark); border-radius: 50%; border: 2px solid var(--white); }
+    .topbar-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 700; color: var(--white);
+      cursor: pointer; border: 2px solid var(--green-light); transition: border-color var(--transition);
+    }
+    .topbar-avatar:hover { border-color: var(--green-bright); }
+
+    /* ═══ PAGE BODY ═══ */
+    .page-body { padding: 32px; flex: 1; }
+
+    /* Page Header */
+    .page-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 28px; flex-wrap: wrap; gap: 16px;
+    }
+    .page-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .page-subtitle { font-size: 0.88rem; color: var(--gray-500); }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; background: linear-gradient(135deg, var(--amber-dark), var(--amber));
+      color: var(--white); border: none; border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 14px rgba(231,111,81,0.35); text-decoration: none;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(231,111,81,0.40); }
+
+    /* ═══ FILTER BAR ═══ */
+    .filter-bar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 360px; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 1rem; pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 10px 14px 10px 42px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--text);
+      background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input:focus { border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(82,183,136,0.12); }
+    .filter-select {
+      padding: 10px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--text);
+      background: var(--white); outline: none; cursor: pointer; transition: border-color 0.2s;
+    }
+    .filter-select:focus { border-color: var(--green-bright); }
+    .tab-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--gray-200);
+      font-size: 0.83rem; font-weight: 500; color: var(--gray-500);
+      cursor: pointer; background: var(--white); transition: all var(--transition);
+    }
+    .chip:hover { border-color: var(--green-bright); color: var(--green-mid); }
+    .chip.active { background: var(--green-mid); color: var(--white); border-color: var(--green-mid); }
+
+    /* ═══ PEST GRID ═══ */
+    .pest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .pest-card {
+      background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--gray-200);
+      overflow: hidden; transition: box-shadow var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .pest-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .pest-card-thumb {
+      height: 130px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative; overflow: hidden;
+    }
+    .pest-severity-badge {
+      position: absolute; top: 12px; right: 12px;
+      padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .severity-high   { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+    .severity-medium { background: var(--amber-light); color: #92400e; border: 1px solid #fed7aa; }
+    .severity-low    { background: var(--green-pale); color: var(--green-mid); border: 1px solid var(--green-light); }
+    .pest-card-body { padding: 16px 18px 18px; }
+    .pest-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .pest-crops {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px;
+    }
+    .crop-tag {
+      padding: 2px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 500;
+      background: var(--green-pale); color: var(--green-mid); border: 1px solid var(--green-light);
+    }
+    .pest-symptom { font-size: 0.82rem; color: var(--gray-500); line-height: 1.5; margin-bottom: 14px; }
+    .pest-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--gray-100);
+    }
+    .pest-type-badge {
+      padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600;
+    }
+    .type-insect   { background: #fef9c3; color: #92400e; }
+    .type-fungal   { background: #f3e8ff; color: #6b21a8; }
+    .type-bacterial{ background: #dbeafe; color: #1e40af; }
+    .type-viral    { background: #fce7f3; color: #9d174d; }
+    .type-weed     { background: var(--green-pale); color: var(--green-mid); }
+    .btn-view-treatment {
+      font-size: 0.8rem; font-weight: 600; color: var(--green-mid);
+      background: none; border: none; cursor: pointer; padding: 0;
+      transition: color var(--transition);
+    }
+    .btn-view-treatment:hover { color: var(--green-bright); }
+
+    /* ═══ COMMUNITY REPORTS ═══ */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; letter-spacing: -0.01em;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-count {
+      font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 600;
+      background: var(--amber-light); color: #92400e; padding: 2px 9px;
+      border-radius: 99px; border: 1px solid #fed7aa;
+    }
+    .reports-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px; margin-bottom: 36px;
+    }
+    .report-card {
+      background: var(--white); border-radius: var(--radius-sm);
+      border: 1.5px solid var(--gray-200); padding: 16px 18px;
+      transition: box-shadow var(--transition);
+    }
+    .report-card:hover { box-shadow: var(--shadow-sm); }
+    .report-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .report-icon {
+      width: 38px; height: 38px; border-radius: var(--radius-xs);
+      background: var(--amber-light); display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .report-pest { font-weight: 700; font-size: 0.93rem; margin-bottom: 1px; }
+    .report-meta { font-size: 0.77rem; color: var(--gray-500); }
+    .report-details { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .report-pill {
+      font-size: 0.75rem; padding: 2px 9px; border-radius: 99px;
+      background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-200);
+    }
+    .report-severity-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px;
+    }
+    .dot-high   { background: #ef4444; }
+    .dot-medium { background: var(--amber); }
+    .dot-low    { background: var(--green-bright); }
+    .report-reporter { font-size: 0.77rem; color: var(--gray-400); }
+    .empty-state {
+      text-align: center; padding: 48px 24px;
+      background: var(--white); border-radius: var(--radius); border: 1.5px dashed var(--gray-200);
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty-text { font-size: 0.9rem; color: var(--gray-500); line-height: 1.6; }
+
+    /* ═══ TREATMENT MODAL ═══ */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(26,60,46,0.45);
+      backdrop-filter: blur(4px); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal {
+      background: var(--white); border-radius: var(--radius);
+      max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg); animation: slideUp 0.28s ease;
+    }
+    .modal-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 24px 28px 20px; border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 0; background: var(--white); z-index: 10;
+    }
+    .modal-thumb {
+      width: 56px; height: 56px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; background: var(--green-pale); flex-shrink: 0;
+    }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .modal-subtitle { font-size: 0.82rem; color: var(--gray-500); margin-top: 2px; }
+    .modal-close {
+      margin-left: auto; background: var(--gray-100); border: none;
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition); flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--gray-200); }
+    .modal-body { padding: 24px 28px; }
+    .treatment-section { margin-bottom: 24px; }
+    .treatment-label {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gray-500); margin-bottom: 10px;
+    }
+    .accordion-item {
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      margin-bottom: 8px; overflow: hidden;
+    }
+    .accordion-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; cursor: pointer;
+      background: var(--white); transition: background var(--transition);
+      font-weight: 600; font-size: 0.88rem;
+    }
+    .accordion-header:hover { background: var(--gray-50); }
+    .accordion-header.open { background: var(--green-pale); color: var(--green-mid); }
+    .accordion-arrow { transition: transform var(--transition); font-size: 0.75rem; }
+    .accordion-header.open .accordion-arrow { transform: rotate(180deg); }
+    .accordion-body { padding: 0 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .accordion-body.open { max-height: 400px; padding: 12px 16px 16px; }
+    .treatment-step {
+      display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; line-height: 1.55; color: var(--gray-700);
+    }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--green-mid); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .step-num.amber { background: var(--amber); }
+    .warning-box {
+      background: var(--amber-light); border: 1px solid #fed7aa;
+      border-radius: var(--radius-xs); padding: 10px 14px;
+      font-size: 0.82rem; color: #92400e; margin-top: 8px;
+    }
+
+    /* ═══ REPORT MODAL ═══ */
+    .report-modal { max-width: 500px; }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-700);
+      margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .form-control {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+      background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus { border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(82,183,136,0.12); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .severity-selector { display: flex; gap: 10px; }
+    .severity-btn {
+      flex: 1; padding: 10px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm);
+      background: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif;
+      font-size: 0.83rem; font-weight: 600; text-align: center; transition: all var(--transition);
+    }
+    .severity-btn.low.selected    { border-color: var(--green-bright); background: var(--green-pale); color: var(--green-mid); }
+    .severity-btn.medium.selected { border-color: var(--amber); background: var(--amber-light); color: #92400e; }
+    .severity-btn.high.selected   { border-color: #ef4444; background: #fef2f2; color: #dc2626; }
+    .btn-submit-modal {
+      width: 100%; padding: 13px; background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+      color: var(--white); border: none; border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; margin-top: 4px; transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 14px rgba(45,106,79,0.30);
+    }
+    .btn-submit-modal:hover { opacity: 0.92; transform: translateY(-1px); }
+    .alert-box {
+      padding: 11px 14px; border-radius: var(--radius-xs);
+      font-size: 0.85rem; margin-bottom: 14px; display: none;
+    }
+    .alert-box.success { background: #f0fdf4; border: 1px solid #86efac; color: #166534; display: block; }
+    .alert-box.error   { background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; display: block; }
+
+    /* Sidebar overlay */
+    .sidebar-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      z-index: 99; display: none;
+    }
+    .sidebar-overlay.show { display: block; }
+
+    /* Animations */
+    @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .hamburger { display: block; }
+      .topbar { padding: 0 16px; }
+      .page-body { padding: 20px 16px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .page-header { flex-direction: column; align-items: flex-start; }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .search-wrap { max-width: 100%; }
+      .severity-selector { flex-direction: column; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🌱</div>
+    <div>
+      <div class="brand-text">Agri-Connect <span class="brand-badge">Beta</span></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item" href="dashboard.html"><span class="nav-icon">🏠</span> Dashboard</a>
+    <a class="nav-item" href="marketplace.html">
+      <span class="nav-icon">🛒</span> Marketplace
+      <span class="nav-badge" id="listingsBadge">0</span>
+    </a>
+    <a class="nav-item" href="weather.html"><span class="nav-icon">🌤️</span> Weather</a>
+    <div class="nav-section-label">Tools</div>
+    <a class="nav-item active" href="pest.html"><span class="nav-icon">🐛</span> Pest & Disease</a>
+    <a class="nav-item" href="learning.html"><span class="nav-icon">📚</span> Learning Hub</a>
+    <div class="nav-section-label">Account</div>
+    <a class="nav-item" href="profile.html"><span class="nav-icon">👤</span> My Profile</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="window.location.href='profile.html'">
+      <div class="user-avatar" id="sidebarAvatar">AC</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole">Farmer</div>
+      </div>
+      <button class="logout-btn" onclick="event.stopPropagation(); handleLogout()" title="Logout">⏻</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="page-breadcrumb">
+        <span>Agri-Connect</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Pest & Disease</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date">📅 <span id="currentDate"></span></div>
+      <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+      <div class="topbar-avatar" id="topbarAvatar" onclick="window.location.href='profile.html'">AC</div>
+    </div>
+  </header>
+
+  <div class="page-body">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">🐛 Pest & Disease Guide</h1>
+        <p class="page-subtitle">Identify threats, learn treatments, and report outbreaks in your area.</p>
+      </div>
+      <button class="btn-primary" onclick="openReportModal()">📋 Report a Pest</button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="pestSearch" placeholder="Search pest or disease name…" oninput="filterPests()">
+      </div>
+      <select class="filter-select" id="cropFilter" onchange="filterPests()">
+        <option value="">All Crops</option>
+        <option>Rice</option>
+        <option>Corn</option>
+        <option>Vegetables</option>
+        <option>Fruits</option>
+        <option>Cassava</option>
+        <option>Sugarcane</option>
+        <option>Banana</option>
+        <option>Coconut</option>
+      </select>
+    </div>
+
+    <div class="tab-chips" style="margin-bottom: 24px;">
+      <button class="chip active" onclick="filterByType('all', this)">All</button>
+      <button class="chip" onclick="filterByType('insect', this)">🦗 Insects</button>
+      <button class="chip" onclick="filterByType('fungal', this)">🍄 Fungal</button>
+      <button class="chip" onclick="filterByType('bacterial', this)">🦠 Bacterial</button>
+      <button class="chip" onclick="filterByType('viral', this)">⚡ Viral</button>
+    </div>
+
+    <!-- Pest Grid -->
+    <div class="pest-grid" id="pestGrid"></div>
+
+    <!-- Community Reports -->
+    <div class="section-title">
+      📍 Community Pest Reports
+      <span class="section-count" id="reportCount">0 reports</span>
+    </div>
+    <div class="reports-grid" id="reportsGrid"></div>
+
+  </div>
+</div>
+
+<!-- ═══ TREATMENT MODAL ═══ -->
+<div class="modal-overlay" id="treatmentModal" onclick="closeTreatmentModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-thumb" id="modalThumb">🐛</div>
+      <div>
+        <div class="modal-title" id="modalTitle">Pest Name</div>
+        <div class="modal-subtitle" id="modalSubtitle">Type · Crops affected</div>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('treatmentModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ═══ REPORT MODAL ═══ -->
+<div class="modal-overlay" id="reportModal" onclick="closeReportModal(event)">
+  <div class="modal report-modal">
+    <div class="modal-header">
+      <div class="modal-thumb">📋</div>
+      <div>
+        <div class="modal-title">Report a Pest</div>
+        <div class="modal-subtitle">Help other farmers by sharing your observation</div>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('reportModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert-box" id="reportAlert"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Pest / Disease Observed</label>
+          <input type="text" class="form-control" id="rptPest" placeholder="e.g. Rice Blast">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Crop Affected</label>
+          <select class="form-control" id="rptCrop">
+            <option value="">Select crop</option>
+            <option>Rice</option><option>Corn</option><option>Vegetables</option>
+            <option>Fruits</option><option>Cassava</option><option>Sugarcane</option>
+            <option>Banana</option><option>Coconut</option><option>Others</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Location (Municipality)</label>
+          <input type="text" class="form-control" id="rptLocation" placeholder="e.g. Cabanatuan City">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Region</label>
+          <select class="form-control" id="rptRegion">
+            <option value="">Select region</option>
+            <option>Region I – Ilocos</option><option>Region II – Cagayan Valley</option>
+            <option>Region III – Central Luzon</option><option>Region IV-A – CALABARZON</option>
+            <option>Region V – Bicol</option><option>Region VI – Western Visayas</option>
+            <option>Region VII – Central Visayas</option><option>Region VIII – Eastern Visayas</option>
+            <option>Region IX – Zamboanga</option><option>Region X – Northern Mindanao</option>
+            <option>Region XI – Davao</option><option>Region XII – SOCCSKSARGEN</option>
+            <option>CAR</option><option>NCR</option><option>BARMM</option>
+            <option>MIMAROPA</option><option>Caraga</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Severity Level</label>
+        <div class="severity-selector">
+          <button class="severity-btn low"    onclick="selectSeverity('Low',    this)">🟢 Low</button>
+          <button class="severity-btn medium" onclick="selectSeverity('Medium', this)">🟡 Medium</button>
+          <button class="severity-btn high"   onclick="selectSeverity('High',   this)">🔴 High</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Additional Notes</label>
+        <textarea class="form-control" id="rptNotes" rows="3" placeholder="Describe what you observed — spread, damage, conditions…" style="resize:vertical;"></textarea>
+      </div>
+      <button class="btn-submit-modal" onclick="submitReport()">Submit Pest Report →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Auth guard ── */
+(function() { if (!localStorage.getItem('agri_session')) window.location.href = 'index.html'; })();
+
+/* ── Helpers ── */
+function getSession()    { return JSON.parse(localStorage.getItem('agri_session') || 'null'); }
+function getUser(id)     { return (JSON.parse(localStorage.getItem('agri_users') || '[]')).find(u => u.id === id) || null; }
+function getReports()    { return JSON.parse(localStorage.getItem('agri_pest_reports') || '[]'); }
+function saveReports(r)  { localStorage.setItem('agri_pest_reports', JSON.stringify(r)); }
+function getListings()   { return JSON.parse(localStorage.getItem('agri_listings') || '[]'); }
+function timeAgo(iso) {
+  const s = Math.floor((Date.now() - new Date(iso)) / 1000);
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s/60) + 'm ago';
+  if (s < 86400) return Math.floor(s/3600) + 'h ago';
+  return Math.floor(s/86400) + 'd ago';
+}
+
+/* ── Date ── */
+document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-PH', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+
+/* ── Load user ── */
+function loadUser() {
+  const sess = getSession(); if (!sess) return;
+  const user = getUser(sess.id); if (!user) return;
+  const initials = (user.firstName[0] + user.lastName[0]).toUpperCase();
+  document.getElementById('sidebarAvatar').textContent = initials;
+  document.getElementById('topbarAvatar').textContent  = initials;
+  document.getElementById('sidebarName').textContent   = user.firstName + ' ' + user.lastName;
+  document.getElementById('sidebarRole').textContent   = user.farmType || 'Farmer';
+  document.getElementById('listingsBadge').textContent = getListings().length;
+}
+
+/* ═══ PEST DATABASE ═══ */
+const PESTS = [
+  {
+    id: 'p1', emoji: '🌿', name: 'Rice Blast', type: 'fungal',
+    crops: ['Rice'], severity: 'High',
+    symptom: 'Diamond-shaped lesions with gray centers and brown borders on leaves, neck, and panicles. Can wipe out entire fields.',
+    organic: [
+      'Apply silicon-enriched fertilizers to strengthen cell walls.',
+      'Use resistant varieties like NSIC Rc222 or Rc216.',
+      'Remove and burn infected plant debris after harvest.',
+      'Maintain proper water management — avoid flooding stressed crops.'
+    ],
+    chemical: [
+      'Apply Tricyclazole (Beam) or Azoxystrobin (Amistar) at 5–7 day intervals.',
+      'Use Propiconazole (Tilt) during booting and heading stages.',
+      'Follow label rates strictly and observe pre-harvest intervals.',
+    ],
+    warning: 'Rotate fungicides to prevent resistance. Do not apply during heavy rain.'
+  },
+  {
+    id: 'p2', emoji: '🦗', name: 'Brown Planthopper', type: 'insect',
+    crops: ['Rice'], severity: 'High',
+    symptom: '"Hopperburn" — circular patches of scorched, dead rice plants spreading outward from centers of infestation.',
+    organic: [
+      'Conserve natural enemies like spiders and mirid bugs by reducing pesticide use.',
+      'Use light traps to monitor and reduce adult populations.',
+      'Grow resistant varieties such as NSIC Rc160 or Rc112.',
+      'Implement synchronous planting across barangays to break pest cycles.'
+    ],
+    chemical: [
+      'Apply Buprofezin (Applaud) or Imidacloprid (Confidor) as spot treatments.',
+      'Avoid broad-spectrum insecticides that kill natural predators.',
+      'Spray at base of tillers where hoppers congregate.',
+    ],
+    warning: 'Excessive spraying causes resurgence. Consult your local DA before applying.'
+  },
+  {
+    id: 'p3', emoji: '🟫', name: 'Corn Earworm', type: 'insect',
+    crops: ['Corn'], severity: 'Medium',
+    symptom: 'Caterpillars feed on silk and kernels at the ear tip, causing contamination and yield loss of 10–30%.',
+    organic: [
+      'Apply Bacillus thuringiensis (Bt) spray when silk starts to emerge.',
+      'Apply mineral oil or vegetable oil (2–5 mL) to silk tips after pollination.',
+      'Encourage earwig and parasitic wasp populations as natural predators.',
+    ],
+    chemical: [
+      'Spray Chlorpyrifos or Lambda-cyhalothrin on silk at early emergence.',
+      'Time application at dusk when larvae are active.',
+      'Reapply every 5–7 days during peak silk period.',
+    ],
+    warning: 'Avoid spraying during pollination to protect pollinators.'
+  },
+  {
+    id: 'p4', emoji: '🍌', name: 'Panama Wilt (Fusarium)', type: 'fungal',
+    crops: ['Banana'], severity: 'High',
+    symptom: 'Yellowing of outer leaves from margins inward, wilting, and brown vascular discoloration when pseudostem is sliced.',
+    organic: [
+      'Plant certified disease-free tissue-cultured suckers only.',
+      'Apply Trichoderma-based biocontrol at planting.',
+      'Disinfect farm tools with 10% bleach solution between plants.',
+      'Destroy infected mats immediately — do not compost.',
+    ],
+    chemical: [
+      'No curative fungicide is registered — prevention is critical.',
+      'Apply systemic fungicides prophylactically in high-risk areas.',
+      'Soil drenching with Carbendazim around healthy plants as barrier.',
+    ],
+    warning: 'Panama Wilt is soil-borne and can persist for decades. Report to DA immediately.'
+  },
+  {
+    id: 'p5', emoji: '🥦', name: 'Diamondback Moth', type: 'insect',
+    crops: ['Vegetables'], severity: 'Medium',
+    symptom: 'Small "windowpane" holes and leaf skeletonizing on brassica vegetables (cabbage, pechay, mustard). Tiny green caterpillars visible.',
+    organic: [
+      'Release Cotesia plutellae parasitic wasps for biocontrol.',
+      'Use Bt (Bacillus thuringiensis var. kurstaki) spray every 5–7 days.',
+      'Install pheromone traps to monitor and mass-trap adult moths.',
+      'Practice crop rotation — avoid planting brassicas consecutively.',
+    ],
+    chemical: [
+      'Apply Spinosad (Success) or Emamectin benzoate (Proclaim) — rotate modes of action.',
+      'Chlorfluazuron (Atabron) disrupts molting and is highly effective.',
+      'Spray in evening when larvae feed actively.',
+    ],
+    warning: 'DBM has developed resistance to many pyrethroids. Rotation of chemicals is essential.'
+  },
+  {
+    id: 'p6', emoji: '🌾', name: 'Tungro Virus', type: 'viral',
+    crops: ['Rice'], severity: 'High',
+    symptom: 'Yellow-orange discoloration of leaves, stunted growth, and reduced tillering. Spread by green leafhoppers.',
+    organic: [
+      'Plant resistant varieties (IR64, NSIC Rc222) during high-risk periods.',
+      'Delay planting to avoid peak leafhopper migration.',
+      'Maintain field hygiene — remove volunteer rice and ratoon crops.',
+    ],
+    chemical: [
+      'Manage the green leafhopper vector with Imidacloprid-coated seeds.',
+      'Apply systemic insecticides at seedbed to protect transplants.',
+      'There is no curative treatment — vector control is the only strategy.',
+    ],
+    warning: 'Tungro is a viral disease — no cure exists. Prevention and vector management are critical.'
+  },
+  {
+    id: 'p7', emoji: '🍊', name: 'Citrus Greening (HLB)', type: 'bacterial',
+    crops: ['Fruits'], severity: 'High',
+    symptom: 'Asymmetric "blotchy mottle" yellowing, small lopsided fruits with green patches, bitter taste, and twig dieback.',
+    organic: [
+      'Use certified HLB-free planting materials from accredited nurseries.',
+      'Install fine mesh netting in nurseries to exclude psyllid vectors.',
+      'Spray kaolin clay on foliage to deter psyllid landing.',
+      'Remove and burn infected trees immediately.',
+    ],
+    chemical: [
+      'Apply systemic insecticides (Imidacloprid, Thiamethoxam) for psyllid control.',
+      'Trunk injections of oxytetracycline can temporarily suppress symptoms.',
+      'Maintain 4–6 spray cycles per year for psyllid management.',
+    ],
+    warning: 'HLB has no cure. Once infected, trees must be removed to protect neighboring plantations.'
+  },
+  {
+    id: 'p8', emoji: '🍃', name: 'Cassava Mealybug', type: 'insect',
+    crops: ['Cassava'], severity: 'Medium',
+    symptom: 'White cottony masses at shoot tips, leaf curling, shortened internodes, and "bunchy top" appearance on young shoots.',
+    organic: [
+      'Introduce Anagyrus lopezi parasitoid wasp — highly effective biocontrol.',
+      'Remove and destroy heavily infested shoot tips.',
+      'Avoid moving planting material from affected areas.',
+    ],
+    chemical: [
+      'Dip cassava stems in Dimethoate or Chlorpyrifos solution before planting.',
+      'Spot-spray infested plants with Spirotetramat (Movento) for systemic control.',
+    ],
+    warning: 'Biological control using Anagyrus lopezi is the most sustainable long-term solution.'
+  },
+];
+
+let currentTypeFilter = 'all';
+
+function filterPests() {
+  const q    = document.getElementById('pestSearch').value.toLowerCase();
+  const crop = document.getElementById('cropFilter').value;
+  renderPests(PESTS.filter(p => {
+    const matchType = currentTypeFilter === 'all' || p.type === currentTypeFilter;
+    const matchQ    = !q || p.name.toLowerCase().includes(q) || p.symptom.toLowerCase().includes(q);
+    const matchCrop = !crop || p.crops.includes(crop);
+    return matchType && matchQ && matchCrop;
+  }));
+}
+
+function filterByType(type, btn) {
+  currentTypeFilter = type;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  filterPests();
+}
+
+function renderPests(list) {
+  const grid = document.getElementById('pestGrid');
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">🔍</div><div class="empty-text">No pests found matching your filters.<br>Try adjusting your search.</div></div>`;
+    return;
+  }
+  const typeLabels = { insect:'🦗 Insect', fungal:'🍄 Fungal', bacterial:'🦠 Bacterial', viral:'⚡ Viral', weed:'🌿 Weed' };
+  const typeCls    = { insect:'type-insect', fungal:'type-fungal', bacterial:'type-bacterial', viral:'type-viral', weed:'type-weed' };
+  const bgColors   = { High:'rgba(239,68,68,0.06)', Medium:'rgba(244,162,97,0.08)', Low:'rgba(82,183,136,0.06)' };
+  grid.innerHTML = list.map(p => `
+    <div class="pest-card" onclick="openTreatment('${p.id}')">
+      <div class="pest-card-thumb" style="background:${bgColors[p.severity]};">
+        <span style="filter:drop-shadow(0 2px 6px rgba(0,0,0,0.10))">${p.emoji}</span>
+        <span class="pest-severity-badge severity-${p.severity.toLowerCase()}">${p.severity}</span>
+      </div>
+      <div class="pest-card-body">
+        <div class="pest-name">${p.name}</div>
+        <div class="pest-crops">${p.crops.map(c => `<span class="crop-tag">${c}</span>`).join('')}</div>
+        <div class="pest-symptom">${p.symptom.slice(0, 100)}…</div>
+        <div class="pest-card-footer">
+          <span class="pest-type-badge ${typeCls[p.type]}">${typeLabels[p.type]}</span>
+          <button class="btn-view-treatment">View Treatment →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── Treatment Modal ── */
+function openTreatment(id) {
+  const p = PESTS.find(x => x.id === id); if (!p) return;
+  document.getElementById('modalThumb').textContent    = p.emoji;
+  document.getElementById('modalTitle').textContent    = p.name;
+  document.getElementById('modalSubtitle').textContent = `${p.type.charAt(0).toUpperCase()+p.type.slice(1)} · Affects: ${p.crops.join(', ')}`;
+
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <div class="treatment-section">
+      <div class="treatment-label">🩺 Symptoms</div>
+      <p style="font-size:0.88rem;color:var(--gray-700);line-height:1.65;">${p.symptom}</p>
+    </div>
+    <div class="treatment-section">
+      <div class="treatment-label">🌿 Organic / Biological Treatment</div>
+      ${p.organic.map((step, i) => `
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>${step.split('.')[0]}</span>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="treatment-step">
+              <div class="step-num">${i+1}</div>
+              <div>${step}</div>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="treatment-section">
+      <div class="treatment-label">⚗️ Chemical Treatment</div>
+      ${p.chemical.map((step, i) => `
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>${step.split(' ').slice(0,5).join(' ')}…</span>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="treatment-step">
+              <div class="step-num amber">${i+1}</div>
+              <div>${step}</div>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+      ${p.warning ? `<div class="warning-box">⚠️ ${p.warning}</div>` : ''}
+    </div>
+  `;
+  document.getElementById('treatmentModal').classList.add('open');
+}
+
+function closeTreatmentModal(e) {
+  if (e.target === document.getElementById('treatmentModal')) document.getElementById('treatmentModal').classList.remove('open');
+}
+
+function toggleAccordion(header) {
+  header.classList.toggle('open');
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+/* ── Community Reports ── */
+function loadReports() {
+  const reports = getReports().slice().reverse();
+  const grid = document.getElementById('reportsGrid');
+  document.getElementById('reportCount').textContent = reports.length + ' report' + (reports.length !== 1 ? 's' : '');
+
+  if (reports.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">📋</div><div class="empty-text">No pest reports yet in your community.<br>Be the first to report and help fellow farmers!</div></div>`;
+    return;
+  }
+  const sevDotCls = { Low:'dot-low', Medium:'dot-medium', High:'dot-high' };
+  grid.innerHTML = reports.map(r => `
+    <div class="report-card">
+      <div class="report-header">
+        <div class="report-icon">🐛</div>
+        <div>
+          <div class="report-pest">${r.pest}</div>
+          <div class="report-meta">${r.location}${r.region ? ' · ' + r.region : ''}</div>
+        </div>
+      </div>
+      <div class="report-details">
+        <span class="report-pill">🌾 ${r.crop}</span>
+        <span class="report-pill">
+          <span class="report-severity-dot ${sevDotCls[r.severity] || 'dot-medium'}"></span>
+          ${r.severity} Severity
+        </span>
+      </div>
+      ${r.notes ? `<p style="font-size:0.8rem;color:var(--gray-500);line-height:1.5;margin-bottom:8px;">${r.notes}</p>` : ''}
+      <div class="report-reporter">👤 ${r.reporterName} · ${timeAgo(r.createdAt)}</div>
+    </div>
+  `).join('');
+}
+
+/* ── Report Modal ── */
+let selectedSeverity = '';
+function selectSeverity(val, btn) {
+  selectedSeverity = val;
+  document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function openReportModal() {
+  ['rptPest','rptNotes'].forEach(id => document.getElementById(id).value = '');
+  ['rptCrop','rptRegion'].forEach(id => document.getElementById(id).value = '');
+  selectedSeverity = '';
+  document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('selected'));
+  const al = document.getElementById('reportAlert'); al.className = 'alert-box'; al.textContent = '';
+
+  // Pre-fill region from user profile
+  const sess = getSession();
+  const user = sess ? getUser(sess.id) : null;
+  if (user && user.region) document.getElementById('rptRegion').value = user.region;
+
+  document.getElementById('reportModal').classList.add('open');
+}
+function closeReportModal(e) {
+  if (e.target === document.getElementById('reportModal')) document.getElementById('reportModal').classList.remove('open');
+}
+function submitReport() {
+  const pest     = document.getElementById('rptPest').value.trim();
+  const crop     = document.getElementById('rptCrop').value;
+  const location = document.getElementById('rptLocation').value.trim();
+  const region   = document.getElementById('rptRegion').value;
+  const notes    = document.getElementById('rptNotes').value.trim();
+  const al = document.getElementById('reportAlert');
+
+  if (!pest || !crop || !location || !region || !selectedSeverity) {
+    al.textContent = 'Please fill in all required fields and select a severity level.';
+    al.className = 'alert-box error'; return;
+  }
+  const sess = getSession();
+  const user = sess ? getUser(sess.id) : null;
+  const report = {
+    id: 'rpt_' + Date.now(),
+    pest, crop, location, region, severity: selectedSeverity, notes,
+    reporterName: user ? user.firstName + ' ' + user.lastName : 'Anonymous',
+    reporterId: sess ? sess.id : null,
+    createdAt: new Date().toISOString()
+  };
+  const reports = getReports();
+  reports.push(report);
+  saveReports(reports);
+  al.textContent = '✅ Report submitted! Thank you for helping your community.';
+  al.className = 'alert-box success';
+  setTimeout(() => { document.getElementById('reportModal').classList.remove('open'); loadReports(); }, 1400);
+}
+
+/* ── Sidebar / Logout ── */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+function handleLogout() {
+  if (confirm('Are you sure you want to log out?')) {
+    localStorage.removeItem('agri_session');
+    window.location.href = 'index.html';
+  }
+}
+
+/* ── Init ── */
+loadUser();
+renderPests(PESTS);
+loadReports();
+</script>
+</body>
+</html>
